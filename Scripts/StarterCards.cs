@@ -12,6 +12,8 @@ namespace Gura;
 [RegisterCharacterStarterCard(typeof(GuraCharacter), 4)]
 public sealed class ReefStrike() : ModCardTemplate(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/ReefStrike.png";
+
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -25,6 +27,8 @@ public sealed class ReefStrike() : ModCardTemplate(1, CardType.Attack, CardRarit
 [RegisterCharacterStarterCard(typeof(GuraCharacter), 4)]
 public sealed class ReefDefend() : ModCardTemplate(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/ReefDefend.png";
+
     public override bool GainsBlock => true;
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
@@ -39,6 +43,8 @@ public sealed class ReefDefend() : ModCardTemplate(1, CardType.Skill, CardRarity
 [RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
 public sealed class RollCall() : ModCardTemplate(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/RollCall.png";
+
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -53,6 +59,8 @@ public sealed class RollCall() : ModCardTemplate(1, CardType.Skill, CardRarity.B
 [RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
 public sealed class TridentThrust() : ModCardTemplate(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/TridentThrust.png";
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {

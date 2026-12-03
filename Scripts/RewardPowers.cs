@@ -16,8 +16,8 @@ public sealed class FrontRowPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override string CustomIconPath => ModelDb.Power<DexterityPower>().IconPath;
-    public override string CustomBigIconPath => ModelDb.Power<DexterityPower>().ResolvedBigIconPath;
+    public override string CustomIconPath => "res://Gura/powers/FrontRowPower.png";
+    public override string CustomBigIconPath => CustomIconPath;
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext ctx, CombatSide side, IEnumerable<Creature> participants)
     {
@@ -31,8 +31,8 @@ public sealed class ScentPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override string CustomIconPath => ModelDb.Power<StrengthPower>().IconPath;
-    public override string CustomBigIconPath => ModelDb.Power<StrengthPower>().ResolvedBigIconPath;
+    public override string CustomIconPath => "res://Gura/powers/ScentPower.png";
+    public override string CustomBigIconPath => CustomIconPath;
 
     public override async Task AfterBlockBroken(PlayerChoiceContext ctx, Creature target, Creature? breaker)
     {

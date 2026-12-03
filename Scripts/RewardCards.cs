@@ -12,6 +12,8 @@ namespace Gura;
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class ShoalShelter() : ModCardTemplate(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/ShoalShelter.png";
+
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -26,6 +28,8 @@ public sealed class ShoalShelter() : ModCardTemplate(1, CardType.Skill, CardRari
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class Breakwater() : ModCardTemplate(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/Breakwater.png";
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -47,6 +51,8 @@ internal interface IOnBeatCard
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class OffbeatBite() : ModCardTemplate(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), IOnBeatCard
 {
+    public override string CustomPortraitPath => "res://Gura/cards/OffbeatBite.png";
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -61,6 +67,8 @@ public sealed class OffbeatBite() : ModCardTemplate(0, CardType.Attack, CardRari
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class FrontRow() : ModCardTemplate(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/FrontRow.png";
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Guard", 4)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -72,6 +80,8 @@ public sealed class FrontRow() : ModCardTemplate(1, CardType.Power, CardRarity.U
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class BloodInTheWater() : ModCardTemplate(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
+    public override string CustomPortraitPath => "res://Gura/cards/BloodInTheWater.png";
+
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await PowerCmd.Apply<ScentPower>(ctx, Owner.Creature, 2, Owner.Creature, this);
@@ -82,6 +92,8 @@ public sealed class BloodInTheWater() : ModCardTemplate(1, CardType.Power, CardR
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class Encore() : ModCardTemplate(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), IOnBeatCard
 {
+    public override string CustomPortraitPath => "res://Gura/cards/Encore.png";
+
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)

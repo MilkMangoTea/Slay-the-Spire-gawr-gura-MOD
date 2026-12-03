@@ -24,9 +24,9 @@ namespace Gura;
 public sealed class SharkTooth : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
-    public override string CustomIconPath => ModelDb.Relic<Akabeko>().IconPath;
-    public override string CustomIconOutlinePath => "res://images/atlases/relic_outline_atlas.sprites/akabeko.tres";
-    public override string CustomBigIconPath => ModelDb.Relic<Akabeko>().IconPath;
+    public override string CustomIconPath => "res://Gura/relics/SharkTooth.png";
+    public override string CustomIconOutlinePath => "res://Gura/relics/SharkToothOutline.png";
+    public override string CustomBigIconPath => "res://Gura/relics/SharkTooth.png";
 
     public override async Task BeforeCombatStart()
     {
@@ -55,13 +55,17 @@ public sealed class Chumbuds : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override string CustomIconPath => ModelDb.Power<DexterityPower>().IconPath;
-    public override string CustomBigIconPath => ModelDb.Power<DexterityPower>().ResolvedBigIconPath;
+    public override string CustomIconPath => "res://Gura/powers/Chumbuds.png";
+    public override string CustomBigIconPath => CustomIconPath;
 
     public static async Task Gain(PlayerChoiceContext ctx, Creature owner, int amount, CardModel? source)
     {
         int toAdd = Math.Min(amount, 6 - (owner.GetPower<Chumbuds>()?.Amount ?? 0));
-        if (toAdd > 0) await PowerCmd.Apply<Chumbuds>(ctx, owner, toAdd, owner, source);
+        if (toAdd > 0)
+        {
+            await PowerCmd.Apply<Chumbuds>(ctx, owner, toAdd, owner, source);
+            GuraSounds.Play("chumbuds");
+        }
     }
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext ctx, CombatSide side, IEnumerable<Creature> participants)
@@ -76,8 +80,8 @@ public sealed class Bloodlust : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override string CustomIconPath => ModelDb.Power<StrengthPower>().IconPath;
-    public override string CustomBigIconPath => ModelDb.Power<StrengthPower>().ResolvedBigIconPath;
+    public override string CustomIconPath => "res://Gura/powers/Bloodlust.png";
+    public override string CustomBigIconPath => CustomIconPath;
 
     public static async Task Gain(PlayerChoiceContext ctx, Creature owner, int amount, CardModel? source)
     {
@@ -89,6 +93,7 @@ public sealed class Bloodlust : ModPowerTemplate
         {
             if (charge != null) await PowerCmd.Remove(charge);
             await PowerCmd.Apply<Apex>(ctx, owner, 1, owner, source);
+            GuraSounds.Play("apex");
         }
     }
 }
@@ -99,8 +104,8 @@ public sealed class Apex : ModPowerTemplate
     private AttackCommand? firstAttack;
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
-    public override string CustomIconPath => ModelDb.Power<VigorPower>().IconPath;
-    public override string CustomBigIconPath => ModelDb.Power<VigorPower>().ResolvedBigIconPath;
+    public override string CustomIconPath => "res://Gura/powers/Apex.png";
+    public override string CustomBigIconPath => CustomIconPath;
 
     public override Task BeforeAttack(AttackCommand command)
     {
@@ -141,8 +146,8 @@ public sealed class Rhythm : ModPowerTemplate
         (2, _) => ".beat2Attack",
         _ => ".beat3"
     };
-    public override string CustomIconPath => ModelDb.Power<EnergyNextTurnPower>().IconPath;
-    public override string CustomBigIconPath => ModelDb.Power<EnergyNextTurnPower>().ResolvedBigIconPath;
+    public override string CustomIconPath => "res://Gura/powers/Rhythm.png";
+    public override string CustomBigIconPath => CustomIconPath;
 
     public override LocString Description => new("powers", Id.Entry + (beats switch
     {
@@ -188,6 +193,7 @@ public sealed class Rhythm : ModPowerTemplate
         {
             Flash();
             await Chumbuds.Gain(ctx, Owner, 1, play.Card);
+            GuraSounds.Play("beat");
             await CardPileCmd.Draw(ctx, play.Player);
             if (play.Card is IOnBeatCard finisher) await finisher.OnBeat(ctx);
         }

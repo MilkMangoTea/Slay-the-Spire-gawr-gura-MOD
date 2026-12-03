@@ -18,6 +18,13 @@ public sealed class GuraCharacter : ModCharacterTemplate<GuraCardPool, GuraRelic
     public override float AttackAnimDelay => 0.15f;
     public override float CastAnimDelay => 0.25f;
     public override bool RequiresEpochAndTimeline => false;
+    public override string CustomCharacterSelectSfx => GuraSounds.SelectEvent;
+    public override string CustomCharacterSelectBgPath => "res://Gura/character/select.tscn";
+    public override string CustomCharacterSelectIconPath => "res://Gura/character/icon.png";
+    public override string CustomIconTexturePath => CustomCharacterSelectIconPath;
+    public override string CustomIconOutlineTexturePath => "res://Gura/character/outline.png";
+    public override string CustomIconPath => CustomCharacterSelectIconPath;
+    public override string CustomVisualsPath => "res://Gura/character/combat.png";
     public override string PlaceholderCharacterId => "silent";
     public override List<string> GetArchitectAttackVfx() => ModelDb.Character<Silent>().GetArchitectAttackVfx();
 }

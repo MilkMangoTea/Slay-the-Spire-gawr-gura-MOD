@@ -1,0 +1,21 @@
+using MegaCrit.Sts2.Core.Commands;
+using STS2RitsuLib.Audio;
+
+namespace Gura;
+
+internal static class GuraSounds
+{
+    internal const string SelectEvent = "event:/gura/select";
+
+    internal static void Register()
+    {
+        foreach (var cue in new[] { "apex", "beat", "chumbuds" })
+            VirtualFmodEventRegistry.RegisterOneShot($"event:/gura/{cue}", $"res://Gura/audio/{cue}.wav");
+
+        const string localVoice = "user://GuraVoice/a.mp3";
+        VirtualFmodEventRegistry.RegisterOneShot(SelectEvent,
+            Godot.FileAccess.FileExists(localVoice) ? localVoice : "res://Gura/audio/beat.wav");
+    }
+
+    internal static void Play(string cue) => SfxCmd.Play($"event:/gura/{cue}");
+}

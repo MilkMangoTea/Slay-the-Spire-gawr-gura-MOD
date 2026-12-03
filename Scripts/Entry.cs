@@ -11,6 +11,7 @@ public static class Entry
 {
     public static void Init()
     {
+        GuraSounds.Register();
         var assembly = typeof(Entry).Assembly;
         RitsuLibFramework.EnsureGodotScriptsRegistered(assembly);
         new HarmonyLib.Harmony("MilkMangoTea.Gura").PatchAll(assembly);
