@@ -1,0 +1,10 @@
+{
+  "GURA_CARD_REEF_STRIKE.title": "Strike",
+  "GURA_CARD_REEF_STRIKE.description": "Deal {Damage:diff()} damage.",
+  "GURA_CARD_REEF_DEFEND.title": "Defend",
+  "GURA_CARD_REEF_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "GURA_CARD_ROLL_CALL.title": "Roll Call!",
+  "GURA_CARD_ROLL_CALL.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain 1 Chumbud.",
+  "GURA_CARD_TRIDENT_THRUST.title": "Trident Thrust",
+  "GURA_CARD_TRIDENT_THRUST.description": "Deal {Damage:diff()} damage.\nIf you have at least 2 Chumbuds, spend 2 to gain 2 Bloodlust."
+}

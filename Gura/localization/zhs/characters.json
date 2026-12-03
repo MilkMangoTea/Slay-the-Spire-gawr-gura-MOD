@@ -1,0 +1,18 @@
+{
+  "GURA_CHARACTER_GURA_CHARACTER.title": "噶呜·古拉",
+  "GURA_CHARACTER_GURA_CHARACTER.titleObject": "噶呜·古拉",
+  "GURA_CHARACTER_GURA_CHARACTER.description": "来自亚特兰蒂斯的鲨鱼少女。召集粉丝，踏准节拍，在潮水转向时刺出三叉戟。",
+  "GURA_CHARACTER_GURA_CHARACTER.pronounSubject": "她",
+  "GURA_CHARACTER_GURA_CHARACTER.pronounObject": "她",
+  "GURA_CHARACTER_GURA_CHARACTER.possessiveAdjective": "她的",
+  "GURA_CHARACTER_GURA_CHARACTER.pronounPossessive": "她的",
+  "GURA_CHARACTER_GURA_CHARACTER.cardsModifierTitle": "古拉卡牌",
+  "GURA_CHARACTER_GURA_CHARACTER.cardsModifierDescription": "古拉的卡牌会出现在奖励和商店中。",
+  "GURA_CHARACTER_GURA_CHARACTER.bestiaryQuote": "水面下有什么动了一下。",
+  "GURA_CHARACTER_GURA_CHARACTER.eventDeathPrevention": "我还能游！",
+  "GURA_CHARACTER_GURA_CHARACTER.goldMonologue": "是宝藏！",
+  "GURA_CHARACTER_GURA_CHARACTER.aromaPrinciple": "要涨潮了。",
+  "GURA_CHARACTER_GURA_CHARACTER.unlockText": "初始可用。",
+  "GURA_CHARACTER_GURA_CHARACTER.banter.alive.endTurnPing": "轮到你啦！",
+  "GURA_CHARACTER_GURA_CHARACTER.banter.dead.endTurnPing": "啊……"
+}

@@ -1,0 +1,19 @@
+{
+  "GURA_POWER_CHUMBUDS.title": "Chumbuds",
+  "GURA_POWER_CHUMBUDS.description": "At the end of your turn, gain 1 [gold]Block[/gold] per Chumbud, up to 3. You can have up to 6 Chumbuds.",
+  "GURA_POWER_BLOODLUST.title": "Bloodlust",
+  "GURA_POWER_BLOODLUST.description": "Gain 1 Bloodlust after an Attack deals unblocked damage to an enemy. At 3, gain Apex.",
+  "GURA_POWER_APEX.title": "Apex Predator",
+  "GURA_POWER_APEX.description": "The first hit of your next Attack deals 4 additional damage.",
+  "GURA_POWER_RHYTHM.title": "Rhythm",
+  "GURA_POWER_RHYTHM.description": "Play three alternating Attacks and Skills in one turn. Draw 1 card and gain 1 Chumbud. Once per turn.",
+  "GURA_POWER_RHYTHM.nextAttack": "Play an Attack next to continue the beat. Three beats draw 1 card and grant 1 Chumbud.",
+  "GURA_POWER_RHYTHM.nextSkill": "Play a Skill next to continue the beat. Three beats draw 1 card and grant 1 Chumbud.",
+  "GURA_POWER_RHYTHM.complete": "Beat complete! Rhythm resets next turn.",
+  "GURA_POWER_RHYTHM.beat0": "Beat 0/3",
+  "GURA_POWER_RHYTHM.beat1Skill": "1/3 · Skill",
+  "GURA_POWER_RHYTHM.beat1Attack": "1/3 · Attack",
+  "GURA_POWER_RHYTHM.beat2Skill": "2/3 · Skill",
+  "GURA_POWER_RHYTHM.beat2Attack": "2/3 · Attack",
+  "GURA_POWER_RHYTHM.beat3": "3/3 · On beat"
+}

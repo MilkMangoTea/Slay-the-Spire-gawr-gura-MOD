@@ -1,0 +1,19 @@
+{
+  "GURA_POWER_CHUMBUDS.title": "粉丝",
+  "GURA_POWER_CHUMBUDS.description": "在你的回合结束时，每名粉丝提供1点[gold]格挡[/gold]，最多提供3点。粉丝上限为6名。",
+  "GURA_POWER_BLOODLUST.title": "狂暴",
+  "GURA_POWER_BLOODLUST.description": "每打出一张使敌人失去生命的攻击牌，获得1点狂暴。达到3点时转化为顶级掠食者。",
+  "GURA_POWER_APEX.title": "顶级掠食者",
+  "GURA_POWER_APEX.description": "下一张攻击牌的第一击额外造成4点伤害。",
+  "GURA_POWER_RHYTHM.title": "音律",
+  "GURA_POWER_RHYTHM.description": "在同一回合内连续交替打出3张攻击牌和技能牌，抽1张牌并获得1名粉丝。每回合限一次。",
+  "GURA_POWER_RHYTHM.nextAttack": "下一拍打出攻击牌。完成三拍时，抽1张牌并获得1名粉丝。",
+  "GURA_POWER_RHYTHM.nextSkill": "下一拍打出技能牌。完成三拍时，抽1张牌并获得1名粉丝。",
+  "GURA_POWER_RHYTHM.complete": "合拍！下回合可以再次合拍。",
+  "GURA_POWER_RHYTHM.beat0": "音律 0/3",
+  "GURA_POWER_RHYTHM.beat1Skill": "1/3 · 技能",
+  "GURA_POWER_RHYTHM.beat1Attack": "1/3 · 攻击",
+  "GURA_POWER_RHYTHM.beat2Skill": "2/3 · 技能",
+  "GURA_POWER_RHYTHM.beat2Attack": "2/3 · 攻击",
+  "GURA_POWER_RHYTHM.beat3": "3/3 · 合拍"
+}

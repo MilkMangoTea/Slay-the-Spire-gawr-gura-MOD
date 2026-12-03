@@ -1,0 +1,18 @@
+{
+  "GURA_CHARACTER_GURA_CHARACTER.title": "Gawr Gura",
+  "GURA_CHARACTER_GURA_CHARACTER.titleObject": "Gawr Gura",
+  "GURA_CHARACTER_GURA_CHARACTER.description": "A shark from Atlantis. Rally your Chumbuds, keep the beat, and strike when the tide turns.",
+  "GURA_CHARACTER_GURA_CHARACTER.pronounSubject": "she",
+  "GURA_CHARACTER_GURA_CHARACTER.pronounObject": "her",
+  "GURA_CHARACTER_GURA_CHARACTER.possessiveAdjective": "her",
+  "GURA_CHARACTER_GURA_CHARACTER.pronounPossessive": "hers",
+  "GURA_CHARACTER_GURA_CHARACTER.cardsModifierTitle": "Gura Cards",
+  "GURA_CHARACTER_GURA_CHARACTER.cardsModifierDescription": "Gura cards appear in rewards and shops.",
+  "GURA_CHARACTER_GURA_CHARACTER.bestiaryQuote": "Something stirred below.",
+  "GURA_CHARACTER_GURA_CHARACTER.eventDeathPrevention": "Still swimming!",
+  "GURA_CHARACTER_GURA_CHARACTER.goldMonologue": "Treasure!",
+  "GURA_CHARACTER_GURA_CHARACTER.aromaPrinciple": "The tide is turning.",
+  "GURA_CHARACTER_GURA_CHARACTER.unlockText": "Available from the start.",
+  "GURA_CHARACTER_GURA_CHARACTER.banter.alive.endTurnPing": "Your beat!",
+  "GURA_CHARACTER_GURA_CHARACTER.banter.dead.endTurnPing": "a…"
+}

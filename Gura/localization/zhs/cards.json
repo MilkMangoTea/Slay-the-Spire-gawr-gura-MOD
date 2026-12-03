@@ -1,0 +1,10 @@
+{
+  "GURA_CARD_REEF_STRIKE.title": "打击",
+  "GURA_CARD_REEF_STRIKE.description": "造成{Damage:diff()}点伤害。",
+  "GURA_CARD_REEF_DEFEND.title": "防御",
+  "GURA_CARD_REEF_DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。",
+  "GURA_CARD_ROLL_CALL.title": "点名啦！",
+  "GURA_CARD_ROLL_CALL.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得1名粉丝。",
+  "GURA_CARD_TRIDENT_THRUST.title": "三叉戟突刺",
+  "GURA_CARD_TRIDENT_THRUST.description": "造成{Damage:diff()}点伤害。\n若有至少2名粉丝，消耗其中2名，获得2点狂暴。"
+}
