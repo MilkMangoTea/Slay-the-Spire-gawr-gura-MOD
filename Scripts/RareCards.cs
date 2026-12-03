@@ -13,13 +13,17 @@ public sealed class ReefChorus() : ModCardTemplate(1, CardType.Skill, CardRarity
 {
     public override string CustomPortraitPath => "res://Gura/cards/ReefChorus.png";
     public override bool GainsBlock => true;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(10, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
-        await Chumbuds.Gain(ctx, Owner.Creature, 3, this);
+        var fans = Owner.Creature.GetPower<Chumbuds>();
+        if (fans == null) return;
+        int committed = fans.Amount;
+        await PowerCmd.Remove(fans);
+        await CreatureCmd.GainBlock(Owner.Creature, 3 * committed, ValueProp.Unpowered, null);
     }
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
 [RegisterCard(typeof(GuraCardPool))]

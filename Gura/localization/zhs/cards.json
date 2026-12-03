@@ -21,7 +21,7 @@
   "GURA_CARD_ENCORE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n若以此牌合拍，抽牌后将你[gold]弃牌堆[/gold]中的一张攻击牌放到[gold]抽牌堆[/gold]顶部。",
   "GURA_CARD_ENCORE.selectionScreenPrompt": "选择一张攻击牌放到抽牌堆顶部。",
   "GURA_CARD_REEF_CHORUS.title": "礁海合唱",
-  "GURA_CARD_REEF_CHORUS.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得3名粉丝。",
+  "GURA_CARD_REEF_CHORUS.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n消耗所有粉丝。每消耗1名粉丝，额外获得3点[gold]格挡[/gold]。",
   "GURA_CARD_RED_CURRENT.title": "猩红洋流",
   "GURA_CARD_RED_CURRENT.description": "造成{Damage:diff()}点伤害。\n获得2点狂暴。",
   "GURA_CARD_LAST_MEASURE.title": "终曲",

@@ -21,7 +21,7 @@
   "GURA_CARD_ENCORE.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf this card completes the beat, after drawing, put an Attack from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].",
   "GURA_CARD_ENCORE.selectionScreenPrompt": "Choose an Attack to put on top of your Draw Pile.",
   "GURA_CARD_REEF_CHORUS.title": "Reef Chorus",
-  "GURA_CARD_REEF_CHORUS.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain 3 Chumbuds.",
+  "GURA_CARD_REEF_CHORUS.description": "Gain {Block:diff()} [gold]Block[/gold].\nSpend all Chumbuds. Gain 3 additional [gold]Block[/gold] per Chumbud spent.",
   "GURA_CARD_RED_CURRENT.title": "Red Current",
   "GURA_CARD_RED_CURRENT.description": "Deal {Damage:diff()} damage.\nGain 2 Bloodlust.",
   "GURA_CARD_LAST_MEASURE.title": "Last Measure",
