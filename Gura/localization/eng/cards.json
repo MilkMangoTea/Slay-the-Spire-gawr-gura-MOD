@@ -6,5 +6,18 @@
   "GURA_CARD_ROLL_CALL.title": "Roll Call!",
   "GURA_CARD_ROLL_CALL.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain 1 Chumbud.",
   "GURA_CARD_TRIDENT_THRUST.title": "Trident Thrust",
-  "GURA_CARD_TRIDENT_THRUST.description": "Deal {Damage:diff()} damage.\nIf you have at least 2 Chumbuds, spend 2 to gain 2 Bloodlust."
+  "GURA_CARD_TRIDENT_THRUST.description": "Deal {Damage:diff()} damage.\nIf you have at least 2 Chumbuds, spend 2 to gain 2 Bloodlust.",
+  "GURA_CARD_SHOAL_SHELTER.title": "Shoal Shelter",
+  "GURA_CARD_SHOAL_SHELTER.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain 2 Chumbuds.",
+  "GURA_CARD_BREAKWATER.title": "Breakwater",
+  "GURA_CARD_BREAKWATER.description": "Remove up to 6 [gold]Block[/gold] from the enemy.\nDeal {Damage:diff()} damage.",
+  "GURA_CARD_OFFBEAT_BITE.title": "Offbeat Bite",
+  "GURA_CARD_OFFBEAT_BITE.description": "Deal {Damage:diff()} damage.\nIf this card completes the beat, draw 1 additional card.",
+  "GURA_CARD_FRONT_ROW.title": "Front Row",
+  "GURA_CARD_FRONT_ROW.description": "At the end of your turn, if you have at least 3 Chumbuds, gain {Guard:diff()} additional [gold]Block[/gold].",
+  "GURA_CARD_BLOOD_IN_THE_WATER.title": "Blood in the Water",
+  "GURA_CARD_BLOOD_IN_THE_WATER.description": "Whenever you break an enemy’s [gold]Block[/gold], gain 2 Bloodlust.",
+  "GURA_CARD_ENCORE.title": "Encore",
+  "GURA_CARD_ENCORE.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf this card completes the beat, after drawing, put an Attack from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].",
+  "GURA_CARD_ENCORE.selectionScreenPrompt": "Choose an Attack to put on top of your Draw Pile."
 }

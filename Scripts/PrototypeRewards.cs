@@ -6,8 +6,8 @@ using MegaCrit.Sts2.Core.Unlocks;
 
 namespace Gura;
 
-// Basic cards alone cannot populate a shop or a three-card reward. Keep the
-// character's catalog independent and retire this fallback once rewards exist.
+// The first wave fills common and uncommon slots. Keep rare-only rewards usable
+// until the character has enough original rare cards for a three-card offer.
 [HarmonyPatch(typeof(CardPoolModel), nameof(CardPoolModel.GetUnlockedCards))]
 internal static class PrototypeRewards
 {
@@ -16,9 +16,9 @@ internal static class PrototypeRewards
     {
         if (__instance is not GuraCardPool) return;
         var own = __result.ToArray();
-        if (own.Any(card => card.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare)) return;
-        var loans = ModelDb.CardPool<SilentCardPool>().GetUnlockedCards(unlockState, multiplayerConstraint)
-            .Where(card => card.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare);
-        __result = own.Concat(loans);
+        if (own.Count(card => card.Rarity == CardRarity.Rare) >= 3) return;
+        var rareCards = ModelDb.CardPool<SilentCardPool>().GetUnlockedCards(unlockState, multiplayerConstraint)
+            .Where(card => card.Rarity == CardRarity.Rare);
+        __result = own.Concat(rareCards);
     }
 }

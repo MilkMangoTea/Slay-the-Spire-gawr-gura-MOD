@@ -15,5 +15,9 @@
   "GURA_POWER_RHYTHM.beat1Attack": "1/3 · 攻击",
   "GURA_POWER_RHYTHM.beat2Skill": "2/3 · 技能",
   "GURA_POWER_RHYTHM.beat2Attack": "2/3 · 攻击",
-  "GURA_POWER_RHYTHM.beat3": "3/3 · 合拍"
+  "GURA_POWER_RHYTHM.beat3": "3/3 · 合拍",
+  "GURA_POWER_FRONT_ROW_POWER.title": "前排应援",
+  "GURA_POWER_FRONT_ROW_POWER.description": "在你的回合结束时，若有至少3名粉丝，每层额外提供1点[gold]格挡[/gold]。",
+  "GURA_POWER_SCENT_POWER.title": "嗅到血了",
+  "GURA_POWER_SCENT_POWER.description": "每当你击破敌人的[gold]格挡[/gold]，每层给予1点狂暴。"
 }

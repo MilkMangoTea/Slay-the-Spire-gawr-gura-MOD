@@ -189,6 +189,7 @@ public sealed class Rhythm : ModPowerTemplate
             Flash();
             await Chumbuds.Gain(ctx, Owner, 1, play.Card);
             await CardPileCmd.Draw(ctx, play.Player);
+            if (play.Card is IOnBeatCard finisher) await finisher.OnBeat(ctx);
         }
     }
 }

@@ -6,5 +6,18 @@
   "GURA_CARD_ROLL_CALL.title": "点名啦！",
   "GURA_CARD_ROLL_CALL.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得1名粉丝。",
   "GURA_CARD_TRIDENT_THRUST.title": "三叉戟突刺",
-  "GURA_CARD_TRIDENT_THRUST.description": "造成{Damage:diff()}点伤害。\n若有至少2名粉丝，消耗其中2名，获得2点狂暴。"
+  "GURA_CARD_TRIDENT_THRUST.description": "造成{Damage:diff()}点伤害。\n若有至少2名粉丝，消耗其中2名，获得2点狂暴。",
+  "GURA_CARD_SHOAL_SHELTER.title": "鱼群掩护",
+  "GURA_CARD_SHOAL_SHELTER.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n获得2名粉丝。",
+  "GURA_CARD_BREAKWATER.title": "裂浪刺",
+  "GURA_CARD_BREAKWATER.description": "先去除敌人至多6点[gold]格挡[/gold]。\n造成{Damage:diff()}点伤害。",
+  "GURA_CARD_OFFBEAT_BITE.title": "切分咬击",
+  "GURA_CARD_OFFBEAT_BITE.description": "造成{Damage:diff()}点伤害。\n若以此牌合拍，额外抽1张牌。",
+  "GURA_CARD_FRONT_ROW.title": "前排应援",
+  "GURA_CARD_FRONT_ROW.description": "在你的回合结束时，若有至少3名粉丝，额外获得{Guard:diff()}点[gold]格挡[/gold]。",
+  "GURA_CARD_BLOOD_IN_THE_WATER.title": "嗅到血了",
+  "GURA_CARD_BLOOD_IN_THE_WATER.description": "每当你击破敌人的[gold]格挡[/gold]，获得2点狂暴。",
+  "GURA_CARD_ENCORE.title": "返场安可",
+  "GURA_CARD_ENCORE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n若以此牌合拍，抽牌后将你[gold]弃牌堆[/gold]中的一张攻击牌放到[gold]抽牌堆[/gold]顶部。",
+  "GURA_CARD_ENCORE.selectionScreenPrompt": "选择一张攻击牌放到抽牌堆顶部。"
 }
