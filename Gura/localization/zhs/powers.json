@@ -19,5 +19,9 @@
   "GURA_POWER_FRONT_ROW_POWER.title": "前排应援",
   "GURA_POWER_FRONT_ROW_POWER.description": "在你的回合结束时，若有至少3名粉丝，每层额外提供1点[gold]格挡[/gold]。",
   "GURA_POWER_SCENT_POWER.title": "嗅到血了",
-  "GURA_POWER_SCENT_POWER.description": "每当你击破敌人的[gold]格挡[/gold]，每层给予1点狂暴。"
+  "GURA_POWER_SCENT_POWER.description": "每当你击破敌人的[gold]格挡[/gold]，每层给予1点狂暴。",
+  "GURA_POWER_BETA_COMBAT.title": "蓝与红",
+  "GURA_POWER_BETA_COMBAT.description": "形态：{Form}。主旋律：{Melody}。\n蓝色将力量与敏捷用于格挡，红色将两者用于攻击。\n本场生成粉丝 {Generated} 张，打出 {Played} 次。\n生效能力：{Active}。",
+  "GURA_POWER_BETA_COMBAT.blue": "蓝色",
+  "GURA_POWER_BETA_COMBAT.red": "红色"
 }

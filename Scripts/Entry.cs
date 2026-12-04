@@ -3,10 +3,13 @@ using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib;
 using STS2RitsuLib.Interop;
+using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Keywords;
 
 namespace Gura;
 
 [ModInitializer(nameof(Init))]
+[RegisterOwnedCardKeyword("MELODY", CardDescriptionPlacement = ModKeywordCardDescriptionPlacement.BeforeCardDescription)]
 public static class Entry
 {
     public static void Init()

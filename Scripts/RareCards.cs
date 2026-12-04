@@ -9,7 +9,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Gura;
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class ReefChorus() : ModCardTemplate(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class ReefChorus() : ModCardTemplate(1, CardType.Skill, CardRarity.Rare, TargetType.Self, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/ReefChorus.png";
     public override bool GainsBlock => true;
@@ -27,7 +27,7 @@ public sealed class ReefChorus() : ModCardTemplate(1, CardType.Skill, CardRarity
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class RedCurrent() : ModCardTemplate(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class RedCurrent() : ModCardTemplate(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/RedCurrent.png";
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(20, ValueProp.Move)];
@@ -41,7 +41,7 @@ public sealed class RedCurrent() : ModCardTemplate(2, CardType.Attack, CardRarit
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class LastMeasure() : ModCardTemplate(1, CardType.Skill, CardRarity.Rare, TargetType.Self), IOnBeatCard
+public sealed class LastMeasure() : ModCardTemplate(1, CardType.Skill, CardRarity.Rare, TargetType.Self, showInCardLibrary: false), IOnBeatCard
 {
     public override string CustomPortraitPath => "res://Gura/cards/LastMeasure.png";
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];

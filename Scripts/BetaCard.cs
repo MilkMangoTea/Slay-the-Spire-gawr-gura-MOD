@@ -1,0 +1,126 @@
+using Godot;
+using MegaCrit.Sts2.Core.CardSelection;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Keywords;
+
+namespace Gura;
+
+public abstract class BetaCard(string code, int cost, int upgradedCost, CardType type, CardRarity rarity,
+    TargetType target, bool melody = false, bool dual = false, bool retain = false, bool exhaust = false,
+    bool block = false) : ModCardTemplate(Math.Max(0, cost), type, rarity, target, showInCardLibrary: code != "Choice")
+{
+    public string Code { get; } = code;
+    public bool IsMelody => melody;
+    public bool DualBranch => dual;
+    public int PrintedCost => IsUpgraded ? upgradedCost : EnergyCost.Canonical;
+    public override bool GainsBlock => block;
+    protected override bool HasEnergyCostX => cost == -1;
+    public override string CustomPortraitPath => "res://Gura/cards/ReefStrike.png";
+    public override CardMultiplayerConstraint MultiplayerConstraint => Code.StartsWith('M')
+        ? CardMultiplayerConstraint.MultiplayerOnly : CardMultiplayerConstraint.None;
+    public override IEnumerable<CardKeyword> CanonicalKeywords
+    {
+        get
+        {
+            if (melody && ModKeywordRegistry.TryGetCardKeyword("GURA_MELODY", out var keyword)) yield return keyword;
+            if (retain) yield return CardKeyword.Retain;
+            if (exhaust) yield return CardKeyword.Exhaust;
+        }
+    }
+
+    protected Creature Me => Owner.Creature;
+    protected BetaCombat State => BetaCombat.For(Owner)!;
+    protected IReadOnlyList<Creature> Enemies => CombatState?.HittableEnemies ?? [];
+    protected CardPile Hand => PileType.Hand.GetPile(Owner);
+    protected bool Up => IsUpgraded;
+    protected decimal Number(string name) => DynamicVars[name].BaseValue;
+    protected int Count(string name) => DynamicVars[name].IntValue;
+
+    protected override void OnUpgrade()
+    {
+        if (upgradedCost != cost) EnergyCost.UpgradeBy(upgradedCost - cost);
+        UpgradeNumbers();
+    }
+
+    protected virtual void UpgradeNumbers() { }
+
+    protected sealed override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
+    {
+        if (State == null) return;
+        await State.BeforeMelody(context, this, play);
+        await State.PrepareBranches(context, this, play);
+        await Resolve(context, play);
+    }
+
+    internal Task Resolve(PlayerChoiceContext context, CardPlay play) => ResolveEffects(context, play);
+    protected abstract Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play);
+    protected bool Blue(CardPlay play) => State.Branches(play).Blue;
+    protected bool Red(CardPlay play) => State.Branches(play).Red;
+
+    protected async Task Hit(PlayerChoiceContext ctx, CardPlay play, decimal damage, int hits = 1, Creature? target = null, bool repeatable = false)
+    {
+        target ??= play.Target;
+        if (target?.IsAlive != true || hits <= 0) return;
+        if (repeatable && State.Red && State.Has("R21") && !play.IsAutoPlay && play.IsFirstInSeries) hits++;
+        await DamageCmd.Attack(damage).WithHitCount(hits).FromCard(this, play)
+            .Targeting(target).WithHitFx("vfx/vfx_attack_slash").Execute(ctx);
+    }
+
+    protected async Task All(PlayerChoiceContext ctx, CardPlay play, decimal damage)
+    {
+        if (Enemies.Count == 0) return;
+        await DamageCmd.Attack(damage).FromCard(this, play).TargetingAllOpponents(CombatState!)
+            .WithHitFx("vfx/vfx_attack_slash").Execute(ctx);
+    }
+
+    protected Task<decimal> Guard(CardPlay play, decimal amount, Creature? target = null) =>
+        CreatureCmd.GainBlock(target ?? Me, amount, ValueProp.Move, play);
+    protected Task NextEnergy(PlayerChoiceContext ctx, int amount, Creature? target = null) =>
+        Buff<EnergyNextTurnPower>(ctx, amount, target);
+    protected Task NextDraw(PlayerChoiceContext ctx, int amount) => Buff<DrawCardsNextTurnPower>(ctx, amount);
+    protected Task Buff<T>(PlayerChoiceContext ctx, decimal amount, Creature? target = null) where T : PowerModel =>
+        PowerCmd.Apply<T>(ctx, target ?? Me, amount, Me, this);
+    protected Task EnemyDebuff<T>(PlayerChoiceContext ctx, Creature? target, decimal amount) where T : PowerModel =>
+        target?.IsAlive == true ? Buff<T>(ctx, amount, target) : Task.CompletedTask;
+    protected Task Draw(PlayerChoiceContext ctx, int amount = 1) => CardPileCmd.Draw(ctx, amount, Owner);
+    protected Task Energy(int amount = 1) => PlayerCmd.GainEnergy(amount, Owner);
+    protected Task Fans(PlayerChoiceContext ctx, int amount, int exhausted = 0) => State.Generate(ctx, amount, exhausted);
+    protected Task Switch(PlayerChoiceContext ctx) => State.SetRed(ctx, !State.Red, this);
+    protected Task Form(PlayerChoiceContext ctx, bool red) => State.SetRed(ctx, red, this);
+    protected Task RandomHit(PlayerChoiceContext ctx, int amount) => RandomDamage(ctx, Owner, amount);
+    internal static async Task RandomDamage(PlayerChoiceContext ctx, Player player, int amount)
+    {
+        var enemies = player.Creature.CombatState?.HittableEnemies;
+        if (enemies == null || enemies.Count == 0) return;
+        var target = player.RunState.Rng.CombatTargets.NextItem(enemies);
+        if (target != null) await CreatureCmd.Damage(ctx, target, amount, ValueProp.Unpowered, player.Creature);
+    }
+
+    protected static bool Attacking(Creature target) =>
+        target.Monster?.NextMove.Intents.Any(intent => intent is AttackIntent) == true;
+    protected Task<IReadOnlyList<CardModel>> SelectHand(PlayerChoiceContext ctx, LocString prompt, int min, int max,
+        Func<CardModel, bool>? filter = null) => BetaChoice.Hand(ctx, Owner, this, prompt, min, max, filter);
+    protected async Task DiscardOne(PlayerChoiceContext ctx)
+    {
+        var chosen = await SelectHand(ctx, CardSelectorPrefs.DiscardSelectionPrompt, 0, 1);
+        if (chosen.Count != 0) await CardCmd.Discard(ctx, chosen);
+    }
+
+    protected async Task ExhaustHand(PlayerChoiceContext ctx, int count)
+    {
+        foreach (var card in await SelectHand(ctx, CardSelectorPrefs.ExhaustSelectionPrompt, 0, count))
+            await CardCmd.Exhaust(ctx, card);
+    }
+}

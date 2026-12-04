@@ -9,8 +9,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Gura;
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 4)]
-public sealed class ReefStrike() : ModCardTemplate(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+public sealed class ReefStrike() : ModCardTemplate(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/ReefStrike.png";
 
@@ -24,8 +23,7 @@ public sealed class ReefStrike() : ModCardTemplate(1, CardType.Attack, CardRarit
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 4)]
-public sealed class ReefDefend() : ModCardTemplate(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public sealed class ReefDefend() : ModCardTemplate(1, CardType.Skill, CardRarity.Basic, TargetType.Self, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/ReefDefend.png";
 
@@ -40,8 +38,7 @@ public sealed class ReefDefend() : ModCardTemplate(1, CardType.Skill, CardRarity
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
-public sealed class RollCall() : ModCardTemplate(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public sealed class RollCall() : ModCardTemplate(1, CardType.Skill, CardRarity.Basic, TargetType.Self, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/RollCall.png";
 
@@ -56,8 +53,7 @@ public sealed class RollCall() : ModCardTemplate(1, CardType.Skill, CardRarity.B
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
-public sealed class TridentThrust() : ModCardTemplate(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+public sealed class TridentThrust() : ModCardTemplate(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/TridentThrust.png";
 

@@ -10,7 +10,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace Gura;
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class ShoalShelter() : ModCardTemplate(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class ShoalShelter() : ModCardTemplate(1, CardType.Skill, CardRarity.Common, TargetType.Self, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/ShoalShelter.png";
 
@@ -26,7 +26,7 @@ public sealed class ShoalShelter() : ModCardTemplate(1, CardType.Skill, CardRari
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class Breakwater() : ModCardTemplate(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class Breakwater() : ModCardTemplate(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/Breakwater.png";
 
@@ -49,7 +49,7 @@ internal interface IOnBeatCard
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class OffbeatBite() : ModCardTemplate(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), IOnBeatCard
+public sealed class OffbeatBite() : ModCardTemplate(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, showInCardLibrary: false), IOnBeatCard
 {
     public override string CustomPortraitPath => "res://Gura/cards/OffbeatBite.png";
 
@@ -65,7 +65,7 @@ public sealed class OffbeatBite() : ModCardTemplate(0, CardType.Attack, CardRari
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class FrontRow() : ModCardTemplate(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class FrontRow() : ModCardTemplate(1, CardType.Power, CardRarity.Uncommon, TargetType.Self, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/FrontRow.png";
 
@@ -78,7 +78,7 @@ public sealed class FrontRow() : ModCardTemplate(1, CardType.Power, CardRarity.U
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class BloodInTheWater() : ModCardTemplate(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class BloodInTheWater() : ModCardTemplate(1, CardType.Power, CardRarity.Uncommon, TargetType.Self, showInCardLibrary: false)
 {
     public override string CustomPortraitPath => "res://Gura/cards/BloodInTheWater.png";
 
@@ -90,7 +90,7 @@ public sealed class BloodInTheWater() : ModCardTemplate(1, CardType.Power, CardR
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class Encore() : ModCardTemplate(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), IOnBeatCard
+public sealed class Encore() : ModCardTemplate(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, showInCardLibrary: false), IOnBeatCard
 {
     public override string CustomPortraitPath => "res://Gura/cards/Encore.png";
 

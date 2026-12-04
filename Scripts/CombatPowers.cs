@@ -21,6 +21,7 @@ namespace Gura;
 
 [RegisterRelic(typeof(GuraRelicPool))]
 [RegisterCharacterStarterRelic(typeof(GuraCharacter))]
+[RegisterTouchOfOrobasRefinement(typeof(AtlantisCrown))]
 public sealed class SharkTooth : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
@@ -28,25 +29,12 @@ public sealed class SharkTooth : ModRelicTemplate
     public override string CustomIconOutlinePath => "res://Gura/relics/SharkToothOutline.png";
     public override string CustomBigIconPath => "res://Gura/relics/SharkTooth.png";
 
-    public override async Task BeforeCombatStart()
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {
+        if (player != Owner || player.PlayerCombatState?.TurnNumber is not (1 or 2)) return;
+        if (BetaCombat.For(player) is not { } combat) return;
         Flash();
-        await Chumbuds.Gain(new ThrowingPlayerChoiceContext(), Owner.Creature, 1, null);
-    }
-}
-
-// Rhythm belongs to the character, including runs in which the starting relic is exchanged.
-[HarmonyPatch(typeof(Hook), nameof(Hook.BeforeCombatStart))]
-internal static class GuraCombatStart
-{
-    private static async Task Postfix(Task __result, ICombatState? combatState)
-    {
-        await __result;
-        if (combatState == null) return;
-        foreach (var player in combatState.Players.Where(p => p.Character is GuraCharacter))
-        {
-            await PowerCmd.Apply<Rhythm>(new ThrowingPlayerChoiceContext(), player.Creature, 1, player.Creature, null);
-        }
+        await combat.Generate(context, 1);
     }
 }
 
@@ -64,7 +52,7 @@ public sealed class Chumbuds : ModPowerTemplate
         if (toAdd > 0)
         {
             await PowerCmd.Apply<Chumbuds>(ctx, owner, toAdd, owner, source);
-            GuraSounds.Play("chumbuds");
+            SfxCmd.Play(GuraSounds.FanGeneratedEvent);
         }
     }
 

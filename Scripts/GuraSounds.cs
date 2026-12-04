@@ -5,11 +5,12 @@ namespace Gura;
 
 internal static class GuraSounds
 {
+    internal const string FanGeneratedEvent = "event:/sfx/ui/cards/card_movement_B_into_deck";
     internal const string SelectEvent = "event:/gura/select";
 
     internal static void Register()
     {
-        foreach (var cue in new[] { "apex", "beat", "chumbuds" })
+        foreach (var cue in new[] { "apex", "beat" })
             VirtualFmodEventRegistry.RegisterOneShot($"event:/gura/{cue}", $"res://Gura/audio/{cue}.wav");
 
         const string localVoice = "user://GuraVoice/a.mp3";

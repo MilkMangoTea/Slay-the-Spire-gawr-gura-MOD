@@ -12,7 +12,7 @@ internal static class GuraCardLibrary
     private static void Prefix()
     {
         var progress = SaveManager.Instance.Progress;
-        foreach (var id in ModelDb.CardPool<GuraCardPool>().AllCardIds)
-            progress.MarkCardAsSeen(id);
+        foreach (var card in ModelDb.CardPool<GuraCardPool>().AllCards.OfType<BetaCard>())
+            if (card.ShouldShowInCardLibrary) progress.MarkCardAsSeen(card.Id);
     }
 }

@@ -19,5 +19,9 @@
   "GURA_POWER_FRONT_ROW_POWER.title": "Front Row",
   "GURA_POWER_FRONT_ROW_POWER.description": "At the end of your turn, if you have at least 3 Chumbuds, gain 1 additional [gold]Block[/gold] per stack.",
   "GURA_POWER_SCENT_POWER.title": "Blood in the Water",
-  "GURA_POWER_SCENT_POWER.description": "Whenever you break an enemy’s [gold]Block[/gold], gain 1 Bloodlust per stack."
+  "GURA_POWER_SCENT_POWER.description": "Whenever you break an enemy’s [gold]Block[/gold], gain 1 Bloodlust per stack.",
+  "GURA_POWER_BETA_COMBAT.title": "Blue and Red",
+  "GURA_POWER_BETA_COMBAT.description": "Form: {Form}. Melody: {Melody}.\nBlue directs Strength and Dexterity into Block. Red directs both into attacks.\nChumbuds generated: {Generated}. Played: {Played}.\nActive Powers: {Active}.",
+  "GURA_POWER_BETA_COMBAT.blue": "Blue",
+  "GURA_POWER_BETA_COMBAT.red": "Red"
 }
