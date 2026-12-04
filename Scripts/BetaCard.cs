@@ -27,7 +27,14 @@ public abstract class BetaCard(string code, int cost, int upgradedCost, CardType
     public int PrintedCost => IsUpgraded ? upgradedCost : EnergyCost.Canonical;
     public override bool GainsBlock => block;
     protected override bool HasEnergyCostX => cost == -1;
-    public override string CustomPortraitPath => "res://Gura/cards/ReefStrike.png";
+    internal string? IllustrationPath => Code switch
+    {
+        "B01" => "res://Gura/cards/ReefStrike.png",
+        "B02" => "res://Gura/cards/ReefDefend.png",
+        "B03" => "res://Gura/cards/TridentThrust.png",
+        _ => null,
+    };
+    public override string? CustomPortraitPath => IllustrationPath ?? base.CustomPortraitPath;
     public override CardMultiplayerConstraint MultiplayerConstraint => Code.StartsWith('M')
         ? CardMultiplayerConstraint.MultiplayerOnly : CardMultiplayerConstraint.None;
     public override IEnumerable<CardKeyword> CanonicalKeywords

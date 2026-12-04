@@ -1,6 +1,10 @@
 # Gawr Gura（噶呜·古拉）
 
-模组 ID 为 `Gura`，作者 MilkMangoTea。常用称呼为古拉、Gura、鲨鱼。当前交付为 v4 Beta 试玩版 0.4.0，验证版本为游戏 v0.111.1（cc1f9462）、.NET SDK 9.0.321、Godot 4.5.1 .NET 和 RitsuLib 0.6.16 的 0.111 兼容包。
+模组 ID 为 `Gura`，作者 MilkMangoTea。常用称呼为古拉、Gura、鲨鱼。当前交付为 v4 Beta 试玩版 0.4.1，验证版本为游戏 v0.111.1（cc1f9462）、.NET SDK 9.0.321、Godot 4.5.1 .NET 和 RitsuLib 0.6.16 的 0.111 兼容包。
+
+## 0.4.1 文字卡面
+
+缺少专属插画的 v4 卡牌在插画区域显示当前语言的大号牌名。打击、防御、三叉戟突刺绑定各自已有的插画。
 
 ## 0.4.0 v4 Beta
 
