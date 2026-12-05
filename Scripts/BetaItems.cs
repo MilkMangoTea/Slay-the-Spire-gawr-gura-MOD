@@ -35,7 +35,11 @@ public sealed class AtlantisCrown() : BetaRelic(RelicRarity.Ancient)
 public sealed class ChumbudPlush() : BetaRelic(RelicRarity.Common);
 
 [RegisterRelic(typeof(GuraRelicPool))]
-public sealed class BloopRelic() : BetaRelic(RelicRarity.Uncommon);
+public sealed class BloopRelic() : BetaRelic(RelicRarity.Uncommon)
+{
+    public override string CustomIconPath => "res://Gura/relics/Bloop.png";
+    public override string CustomIconOutlinePath => "res://Gura/relics/BloopOutline.png";
+}
 
 [RegisterRelic(typeof(GuraRelicPool))]
 public sealed class AtlantisTrident() : BetaRelic(RelicRarity.Rare);

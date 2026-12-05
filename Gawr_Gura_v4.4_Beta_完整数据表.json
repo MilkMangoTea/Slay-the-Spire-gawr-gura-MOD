@@ -2287,6 +2287,8 @@
     },
     {
       "id": "L04",
+      "icon_path": "res://Gura/relics/Bloop.png",
+      "icon_outline_path": "res://Gura/relics/BloopOutline.png",
       "name": "Bloop",
       "rarity": "罕见",
       "effect": "本场首次打出粉丝时获得1点力量。本场首次累计生成5张粉丝时，再获得1点力量。",

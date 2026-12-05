@@ -12,6 +12,12 @@
 
 设计 JSON 的 `portrait_path`、`BetaCard.IllustrationPath` 和 Godot 导出清单共用同一资源路径。运行 `python -B -X utf8 设计验证/portraits.py` 可核对九张图的路径、导入记录、像素和格式（需 Pillow）。2026-12-05，在 v0.111.1 独立离线存档的两组中文奖励界面中，逐卡核对了六张新增纹理的实际路径、尺寸与文字占位状态，并查看了带卡框的截图。
 
+### 角色与吉祥物的美术参考
+
+- 常态古拉采用银白短发、青色挑染、鲨齿帽缘、蓝白渐变宽袖和斜向鲨口图案。画《倒影》和 C07 时，红色人格按《REFLECT》封面取鲜红额发、红瞳和颊侧红痕。[官方经典立绘](https://hololive.hololivepro.com/en/talents/gawr-gura/) · [《REFLECT》官方封面](https://hololive.hololivepro.com/en/music/reflect/)
+- 《鲨鱼进行曲》《日常直播》《粉丝俱乐部》的虾粉丝参考《Q》动画片尾的侧身造型。橙色楔形头的尖端伸出细触须，侧面有一大片斜黑眼，蓝外套下接弯曲分节的虾腹和扁尾扇。[《Q》官方动画](https://www.youtube.com/watch?v=aetXqd9B8WE)
+- L04 Bloop 采用黏土人配件里的泡泡造型。蓝灰小鲨鱼有圆眼、白腹叉记、小鳍和侧翻的红帽。遗物栏与大图共用 160 × 160 透明图，描边单独导出。[授权黏土人配件](https://www.goodsmile.info/en/product/11616/) · [hololive 联名玩偶](https://hololive.hololivepro.com/en/news/20231221-01-59/)
+
 ## 0.4.0 v4 Beta
 
 以用户提供的《Gawr_Gura_v4_Beta_角色设计档案》和《Gawr_Gura_v4_Beta_数据表》为准。92 个设计编号对应独立模型。新开局使用 B01×4、B02×4、B03、B04 和 L01。主旋律、生成粉丝及回收由当前战斗的状态管理。先古接口使用 RitsuLib 提供的 Archaic Tooth、Dusty Tome 和 Touch of Orobas 映射。新卡共用 ReefStrike 占位图，粉丝使用原版移牌音效。
