@@ -1,11 +1,11 @@
 {
   "GURA_POTION_FAN_POTION.title": "应援药水",
-  "GURA_POTION_FAN_POTION.description": "生成3张粉丝。",
+  "GURA_POTION_FAN_POTION.description": "生成2张粉丝。",
   "GURA_POTION_FAN_POTION.flavor": "应援药水",
   "GURA_POTION_MIRROR_POTION.title": "倒影药水",
   "GURA_POTION_MIRROR_POTION.description": "可以切换形态。获得2点力量。",
   "GURA_POTION_MIRROR_POTION.flavor": "倒影药水",
-  "GURA_POTION_ENCORE_POTION.title": "返场药水",
-  "GURA_POTION_ENCORE_POTION.description": "可以消耗手中任意数量的牌，随后复唱两次。",
-  "GURA_POTION_ENCORE_POTION.flavor": "返场药水"
+  "GURA_POTION_ENCORE_POTION.title": "点歌药水",
+  "GURA_POTION_ENCORE_POTION.description": "从抽牌堆或弃牌堆选择1张主旋律加入手牌，使其本回合费用为0。",
+  "GURA_POTION_ENCORE_POTION.flavor": "点歌药水"
 }

@@ -23,8 +23,8 @@ public abstract partial class BetaCard(string code, int cost, int upgradedCost, 
 {
     public string Code { get; } = code;
     public bool IsMelody => melody;
-    public bool DualBranch => dual;
-    public int PrintedCost => IsUpgraded ? upgradedCost : EnergyCost.Canonical;
+    public bool DualBranch => dual && !(this is C09 && IsUpgraded);
+    public int PrintedCost => EnergyCost.CostsX ? -1 : EnergyCost.GetWithModifiers(CostModifiers.None);
     public override bool GainsBlock => block;
     protected override bool HasEnergyCostX => cost == -1;
     internal string? IllustrationPath => Code switch
@@ -154,10 +154,13 @@ public abstract partial class BetaCard(string code, int cost, int upgradedCost, 
 
     protected sealed override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (State == null) return;
-        await State.BeforeMelody(context, this, play);
-        await State.PrepareBranches(context, this, play);
-        await Resolve(context, play);
+        var state = State ?? await BetaCombat.Ensure(context, Owner);
+        if (state == null) return;
+        var resolvedPlay = await state.BeforeMelody(context, this, play);
+        if (resolvedPlay == null) return;
+        state.PrepareBranches(this, resolvedPlay);
+        try { await Resolve(context, resolvedPlay); }
+        finally { state.FinishBranches(resolvedPlay); }
     }
 
     internal Task Resolve(PlayerChoiceContext context, CardPlay play) => ResolveEffects(context, play);
@@ -167,11 +170,19 @@ public abstract partial class BetaCard(string code, int cost, int upgradedCost, 
 
     protected async Task Hit(PlayerChoiceContext ctx, CardPlay play, decimal damage, int hits = 1, Creature? target = null, bool repeatable = false)
     {
-        target ??= play.Target;
+        bool reprise = State.IsReprise(play) && (target == null || target == play.Target);
+        target = reprise ? State.GetRepriseTarget(play) : target ?? play.Target;
         if (target?.IsAlive != true || hits <= 0) return;
-        if (repeatable && State.Red && State.Has("R21") && !play.IsAutoPlay && play.IsFirstInSeries) hits++;
-        await DamageCmd.Attack(damage).WithHitCount(hits).FromCard(this, play)
-            .Targeting(target).WithHitFx("vfx/vfx_attack_slash").Execute(ctx);
+        if (repeatable && State.Red && !play.IsAutoPlay && play.IsFirstInSeries) hits += State.BonusHits;
+        while (hits > 0 && target != null)
+        {
+            var attack = await DamageCmd.Attack(damage).WithHitCount(hits).FromCard(this, play)
+                .Targeting(target).WithHitFx("vfx/vfx_attack_slash").Execute(ctx);
+            int landed = attack.Results.Count();
+            if (!reprise || landed == 0 || target.IsAlive || CombatManager.Instance.IsEnding) break;
+            hits -= landed;
+            if (hits > 0) target = State.GetRepriseTarget(play);
+        }
     }
 
     protected async Task All(PlayerChoiceContext ctx, CardPlay play, decimal damage)
@@ -192,7 +203,16 @@ public abstract partial class BetaCard(string code, int cost, int upgradedCost, 
         target?.IsAlive == true ? Buff<T>(ctx, amount, target) : Task.CompletedTask;
     protected Task Draw(PlayerChoiceContext ctx, int amount = 1) => CardPileCmd.Draw(ctx, amount, Owner);
     protected Task Energy(int amount = 1) => PlayerCmd.GainEnergy(amount, Owner);
-    protected Task Fans(PlayerChoiceContext ctx, int amount, int exhausted = 0) => State.Generate(ctx, amount, exhausted);
+    protected Task Fans(PlayerChoiceContext ctx, int amount, bool upgraded = false) => State.Generate(ctx, amount, upgraded);
+    protected async Task ApplyAbility(PlayerChoiceContext ctx)
+    {
+        var power = (CardAbility)ModelDb.Power<CardAbility>().ToMutable();
+        power.Card = this;
+        VfxCmd.PlayOnCreatureCenter(Me, VfxCmd.starryImpactVfx);
+        await CreatureCmd.TriggerAnim(Me, "PowerUp", Owner.Character.PowerUpAnimDelay);
+        await PowerCmd.Apply(ctx, power, Me, 1, Me, this);
+    }
+
     protected Task Switch(PlayerChoiceContext ctx) => State.SetRed(ctx, !State.Red, this);
     protected Task Form(PlayerChoiceContext ctx, bool red) => State.SetRed(ctx, red, this);
     protected Task RandomHit(PlayerChoiceContext ctx, int amount) => RandomDamage(ctx, Owner, amount);

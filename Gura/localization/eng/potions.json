@@ -1,11 +1,11 @@
 {
   "GURA_POTION_FAN_POTION.title": "Chumbud Potion",
-  "GURA_POTION_FAN_POTION.description": "Generate 3 Chumbuds.",
+  "GURA_POTION_FAN_POTION.description": "Generate 2 Chumbuds.",
   "GURA_POTION_FAN_POTION.flavor": "Chumbud Potion",
   "GURA_POTION_MIRROR_POTION.title": "Reflection Potion",
   "GURA_POTION_MIRROR_POTION.description": "You may change form. Gain 2 Strength.",
   "GURA_POTION_MIRROR_POTION.flavor": "Reflection Potion",
-  "GURA_POTION_ENCORE_POTION.title": "Reprise Potion",
-  "GURA_POTION_ENCORE_POTION.description": "You may Exhaust any number of cards in hand. Reprise twice.",
-  "GURA_POTION_ENCORE_POTION.flavor": "Reprise Potion"
+  "GURA_POTION_ENCORE_POTION.title": "Song Request Potion",
+  "GURA_POTION_ENCORE_POTION.description": "Choose a Melody in your Draw Pile or Discard Pile and put it into your Hand. It costs 0 this turn.",
+  "GURA_POTION_ENCORE_POTION.flavor": "Song Request Potion"
 }

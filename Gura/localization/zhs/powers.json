@@ -25,5 +25,8 @@
   "GURA_POWER_BLUE_FORM.title": "蓝色形态",
   "GURA_POWER_BLUE_FORM.description": "力量与敏捷均影响格挡。攻击不受这两项属性影响。",
   "GURA_POWER_RED_FORM.title": "红色形态",
-  "GURA_POWER_RED_FORM.description": "力量与敏捷均影响攻击伤害。格挡不受这两项属性影响。"
+  "GURA_POWER_RED_FORM.description": "力量与敏捷均影响攻击伤害。格挡不受这两项属性影响。",
+  "GURA_POWER_CARD_ABILITY.title": "能力",
+  "GURA_POWER_CARD_ABILITY.description": "{Effect}",
+  "GURA_POWER_TEAM_SUPPORT.description": "下个自己的回合，获得 {Energy} 点能量并额外抽 {Draw} 张牌。"
 }

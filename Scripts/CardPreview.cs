@@ -27,14 +27,13 @@ public abstract partial class BetaCard
         {
             C07 => true,
             C16 => false,
-            R06 when name is "SecondDamage" or "Block" => !actualRed,
+            R06 when name == "SecondDamage" => !actualRed,
             _ => actualRed
         };
         bool both = DualBranch && State.BothBranchesReady;
         bool blue = both || !form;
         bool red = both || form;
         decimal gain = actualRed != form ? State.StrengthOnSwitch : 0;
-        if (this is U19 && !attack) gain += Number("Strength");
         var previous = PreviewStats;
         PreviewStats = (form, gain);
         try
@@ -43,21 +42,7 @@ public abstract partial class BetaCard
             {
                 decimal amount = printed;
                 if (name == "Block") amount += BlockBonus(blue, red);
-                if (name == "TotalBlock")
-                {
-                    int units = this is C05 ? Enemies.Count(Attacking) : EnergyCost.GetAmountToSpend();
-                    if (units == 0) return 0;
-                    amount = 2 * units;
-                }
-                decimal BlockFor(Creature recipient) =>
-                    Hook.ModifyBlock(CombatState!, recipient, amount, ValueProp.Move, this, null, out _);
-                if (this is M01)
-                {
-                    var recipients = CombatState!.Players.Where(p => p != Owner && p.Creature.IsAlive);
-                    var blocks = recipients.Select(p => decimal.Floor(BlockFor(p.Creature))).Distinct().Take(2).ToArray();
-                    return blocks.Length == 1 ? blocks[0] : printed;
-                }
-                return BlockFor(Me);
+                return Hook.ModifyBlock(CombatState!, Me, amount, ValueProp.Move, this, null, out _);
             }
 
             decimal DamageAt(Creature? enemy)
@@ -67,7 +52,7 @@ public abstract partial class BetaCard
                 if (name == "TotalDamage")
                 {
                     decimal block = PreviewAmount("Block", Number("Block"), null, mode, false);
-                    amount = Me.Block + decimal.Floor(block);
+                    amount = Math.Min(24, Me.Block + decimal.Floor(block));
                 }
                 return Hook.ModifyDamage(Owner.RunState, CombatState, enemy, Me, amount, ValueProp.Move,
                     this, null, ModifyDamageHookType.All, enemy == null ? CardPreviewMode.Normal : mode, out _);

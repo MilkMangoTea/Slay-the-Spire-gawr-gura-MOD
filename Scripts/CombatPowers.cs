@@ -25,9 +25,9 @@ namespace Gura;
 public sealed class SharkTooth : ModRelicTemplate
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
-    public override string CustomIconPath => "res://Gura/relics/SharkTooth.png";
-    public override string CustomIconOutlinePath => "res://Gura/relics/SharkToothOutline.png";
-    public override string CustomBigIconPath => "res://Gura/relics/SharkTooth.png";
+    public override string CustomIconPath => "res://Gura/relics/Hood.png";
+    public override string CustomIconOutlinePath => "res://Gura/relics/HoodOutline.png";
+    public override string CustomBigIconPath => "res://Gura/relics/Hood.png";
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {

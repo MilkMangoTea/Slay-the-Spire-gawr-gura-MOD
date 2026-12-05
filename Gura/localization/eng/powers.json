@@ -25,5 +25,8 @@
   "GURA_POWER_BLUE_FORM.title": "Blue Form",
   "GURA_POWER_BLUE_FORM.description": "Strength and Dexterity both modify Block. Neither modifies attack damage.",
   "GURA_POWER_RED_FORM.title": "Red Form",
-  "GURA_POWER_RED_FORM.description": "Strength and Dexterity both modify attack damage. Neither modifies Block."
+  "GURA_POWER_RED_FORM.description": "Strength and Dexterity both modify attack damage. Neither modifies Block.",
+  "GURA_POWER_CARD_ABILITY.title": "Power",
+  "GURA_POWER_CARD_ABILITY.description": "{Effect}",
+  "GURA_POWER_TEAM_SUPPORT.description": "On your next turn, gain {Energy} Energy and draw {Draw} additional cards."
 }

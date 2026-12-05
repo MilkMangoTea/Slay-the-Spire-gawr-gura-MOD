@@ -15,6 +15,13 @@ public sealed class GuraCharacter : ModCharacterTemplate<GuraCardPool, GuraRelic
     public override CharacterGender Gender => CharacterGender.Feminine;
     public override int StartingHp => 72;
     public override int StartingGold => 99;
+    public override Color MapDrawingColor => new("18799C");
+    public override string CustomArmPointingTexturePath => "res://Gura/character/HandPoint.png";
+    public override string CustomArmRockTexturePath => "res://Gura/character/HandRock.png";
+    public override string CustomArmPaperTexturePath => "res://Gura/character/HandPaper.png";
+    public override string CustomArmScissorsTexturePath => "res://Gura/character/HandScissors.png";
+    public override string CustomRestSiteAnimPath => "res://Gura/character/Rest.png";
+    public override string CustomMerchantAnimPath => "res://Gura/character/Shop.png";
     public override float AttackAnimDelay => 0.15f;
     public override float CastAnimDelay => 0.25f;
     public override bool RequiresEpochAndTimeline => false;

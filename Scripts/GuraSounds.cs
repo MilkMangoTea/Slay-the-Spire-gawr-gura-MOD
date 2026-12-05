@@ -16,6 +16,10 @@ internal static class GuraSounds
         const string localVoice = "user://GuraVoice/a.mp3";
         VirtualFmodEventRegistry.RegisterOneShot(SelectEvent,
             Godot.FileAccess.FileExists(localVoice) ? localVoice : "res://Gura/audio/beat.wav");
+
+        const string sabaVoice = "user://GuraVoice/saba_rebirth.mp3";
+        VirtualFmodEventRegistry.RegisterOneShot("event:/gura/saba_rebirth",
+            Godot.FileAccess.FileExists(sabaVoice) ? sabaVoice : "res://Gura/audio/apex.wav");
     }
 
     internal static void Play(string cue) => SfxCmd.Play($"event:/gura/{cue}");

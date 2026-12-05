@@ -1,114 +1,80 @@
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
-using STS2RitsuLib.Interop.AutoRegistration;
 using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Gura;
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class M01() : BetaCard("M01", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, block: true)
+public sealed class M01() : BetaCard("M01", 1, 1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyAlly)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 5), new CardDamage("Damage", 8)];
-
-    protected override void UpgradeNumbers()
-    {
-        DynamicVars["Damage"].UpgradeValueBy(3);
-    }
-
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        var ally = await BetaChoice.Ally(ctx, Owner);
-        await Hit(ctx, play, Number("Damage"));
-        if (ally?.Player is not { } player) return;
-        if (Blue(play)) await Guard(play, Number("Block"), ally);
-        if (Red(play)) await CardPileCmd.Draw(ctx, player);
+        if (State.Melody == null || (!Up && State.Melody.Type != CardType.Attack)) return;
+        if (await State.Reprise(ctx) && play.Target is { IsAlive: true, Player: { } ally } && ally != Owner)
+            await BetaCombat.GrantAttackBonus(ctx, ally, this);
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class M02() : BetaCard("M02", 1, 1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyAlly)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Cards", 1)];
-
-    protected override void UpgradeNumbers()
-    {
-        DynamicVars["Cards"].UpgradeValueBy(1);
-    }
-
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        if (play.Target != null) await NextEnergy(ctx, 1, play.Target);
-        await Draw(ctx, Count("Cards"));
+        int count = await State.Recover(2);
+        if (count > 0 && play.Target is { IsAlive: true, Player: { } ally } && ally != Owner)
+            await BetaCombat.GenerateFor(ctx, ally, count, Up);
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class M03() : BetaCard("M03", 1, 1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class M03() : BetaCard("M03", 1, 0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyAlly)
 {
-    protected override Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
+    protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        State.Activate(this);
-        return Task.CompletedTask;
+        if (play.Target is { IsAlive: true, Player: { } ally } && ally != Owner)
+        {
+            var cards = await BetaChoice.Hand(ctx, ally, this, CardSelectorPrefs.UpgradeSelectionPrompt, 1, 1, card => card.IsUpgradable);
+            if (cards.FirstOrDefault() is { } card && card.IsUpgradable) CardCmd.Upgrade(card);
+        }
+        await Fans(ctx, 1);
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class M04() : BetaCard("M04", 2, 2, CardType.Skill, CardRarity.Rare, TargetType.AnyAlly, exhaust: true)
+public sealed class M04() : BetaCard("M04", 1, 0, CardType.Skill, CardRarity.Rare, TargetType.AnyAlly, exhaust: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Stats", 2)];
-
-    protected override void UpgradeNumbers()
-    {
-        DynamicVars["Stats"].UpgradeValueBy(1);
-    }
-
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        if (play.Target == null) return;
-        await Buff<StrengthPower>(ctx, Number("Stats"), play.Target);
-        await Buff<DexterityPower>(ctx, Number("Stats"), play.Target);
+        if (play.Target is not { IsAlive: true, Player: { } ally } || ally == Owner) return;
+        var options = PileType.Discard.GetPile(ally).Cards.Where(card => !card.EnergyCost.CostsX);
+        var card = await FetchToHand(ctx, ally, options, "retrieve", Owner);
+        card?.EnergyCost.SetUntilPlayed(0, true);
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class M05() : BetaCard("M05", 1, 1, CardType.Skill, CardRarity.Rare, TargetType.AnyAlly)
+public sealed class M05() : BetaCard("M05", 2, 2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Cards", 2)];
-
-    protected override void UpgradeNumbers()
-    {
-        DynamicVars["Cards"].UpgradeValueBy(1);
-    }
-
-    protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
-    {
-        if (State.MelodyCost <= 1) await State.Reprise(ctx);
-        if (play.Target?.Player is { } player) await CardPileCmd.Draw(ctx, Count("Cards"), player);
-    }
+    protected override Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play) => ApplyAbility(ctx);
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class A01() : BetaCard("A01", 1, 1, CardType.Attack, CardRarity.Ancient, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 5), new CardDamage("Damage", 12)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new CardDamage("Damage", 8), new CardBlock("Block", 7)];
 
-    protected override void UpgradeNumbers()
-    {
-        DynamicVars["Damage"].UpgradeValueBy(4);
-    }
-
-    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
-        (red ? 5 : 0);
+    protected override void UpgradeNumbers() => DynamicVars["Damage"].UpgradeValueBy(3);
 
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, AttackAmount(play, play.Target));
+        await Hit(ctx, play, Number("Damage"));
         if (Blue(play)) await Guard(play, Number("Block"));
+        if (Red(play)) await Hit(ctx, play, Number("Damage"), repeatable: true);
     }
 }
 
@@ -116,22 +82,35 @@ public sealed class A01() : BetaCard("A01", 1, 1, CardType.Attack, CardRarity.An
 [RegisterDustyTomeCard(typeof(GuraCharacter))]
 public sealed class A02() : BetaCard("A02", 2, 1, CardType.Power, CardRarity.Ancient, TargetType.Self)
 {
-    protected override Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
-    {
-        State.Activate(this);
-        return Task.CompletedTask;
-    }
+    protected override Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play) => ApplyAbility(ctx);
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-public sealed class BetaFan() : BetaCard("T01", 0, 0, CardType.Skill, CardRarity.Token, TargetType.Self, retain: true, exhaust: true, block: true)
+public sealed class BetaFan() : BetaCard("T01", 0, 0, CardType.Skill, CardRarity.Token, TargetType.Self, dual: true, retain: true, exhaust: true, block: true)
 {
-    public override int MaxUpgradeLevel => 0;
     public override bool CanBeGeneratedInCombat => false;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move)];
+    public override TargetType TargetType => IsMutable && Owner is { } owner && BetaCombat.For(owner)?.Red == true
+        ? TargetType.AnyEnemy : TargetType.Self;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("BlueBlock", 4), new DynamicVar("RedBlock", 2), new DynamicVar("FixedDamage", 3)];
+
+    protected override void UpgradeNumbers()
+    {
+        DynamicVars["BlueBlock"].UpgradeValueBy(2);
+        DynamicVars["RedBlock"].UpgradeValueBy(1);
+        DynamicVars["FixedDamage"].UpgradeValueBy(1);
+    }
 
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Guard(play, Number("Block"));
+        if (!State.Red)
+        {
+            await CreatureCmd.GainBlock(Me, Number("BlueBlock"), ValueProp.Unpowered, play);
+            return;
+        }
+        await CreatureCmd.GainBlock(Me, Number("RedBlock"), ValueProp.Unpowered, play);
+        if (play.Target is { IsAlive: true } target)
+            await CreatureCmd.Damage(ctx, target, Number("FixedDamage"), ValueProp.Unpowered, Me, this, play);
     }
 }
