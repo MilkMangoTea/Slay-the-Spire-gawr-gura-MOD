@@ -27,6 +27,7 @@
   "cards": [
     {
       "id": "B01",
+      "portrait_path": "res://Gura/cards/ReefStrike.png",
       "name": "打击",
       "type": "攻击",
       "rarity": "基础",
@@ -51,6 +52,7 @@
     },
     {
       "id": "B02",
+      "portrait_path": "res://Gura/cards/ReefDefend.png",
       "name": "防御",
       "type": "技能",
       "rarity": "基础",
@@ -75,6 +77,7 @@
     },
     {
       "id": "B03",
+      "portrait_path": "res://Gura/cards/TridentThrust.png",
       "name": "三叉戟突刺",
       "type": "攻击",
       "rarity": "基础",
@@ -99,6 +102,7 @@
     },
     {
       "id": "B04",
+      "portrait_path": "res://Gura/cards/TideReflection.png",
       "name": "倒影",
       "type": "技能",
       "rarity": "基础",
@@ -195,6 +199,7 @@
     },
     {
       "id": "C04",
+      "portrait_path": "res://Gura/cards/SharkMarch.png",
       "name": "鲨鱼进行曲",
       "type": "攻击",
       "rarity": "普通",
@@ -220,6 +225,7 @@
     },
     {
       "id": "C05",
+      "portrait_path": "res://Gura/cards/TidalSweep.png",
       "name": "横扫",
       "type": "攻击",
       "rarity": "普通",
@@ -269,6 +275,7 @@
     },
     {
       "id": "C07",
+      "portrait_path": "res://Gura/cards/BaredFangs.png",
       "name": "露出獠牙",
       "type": "攻击",
       "rarity": "普通",
@@ -389,6 +396,7 @@
     },
     {
       "id": "C12",
+      "portrait_path": "res://Gura/cards/EverydayStream.png",
       "name": "日常直播",
       "type": "技能",
       "rarity": "普通",
@@ -1242,6 +1250,7 @@
     },
     {
       "id": "U27",
+      "portrait_path": "res://Gura/cards/ChumbudClub.png",
       "name": "粉丝俱乐部",
       "type": "能力",
       "rarity": "罕见",

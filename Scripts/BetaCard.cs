@@ -32,6 +32,12 @@ public abstract class BetaCard(string code, int cost, int upgradedCost, CardType
         "B01" => "res://Gura/cards/ReefStrike.png",
         "B02" => "res://Gura/cards/ReefDefend.png",
         "B03" => "res://Gura/cards/TridentThrust.png",
+        "B04" => "res://Gura/cards/TideReflection.png",
+        "C04" => "res://Gura/cards/SharkMarch.png",
+        "C05" => "res://Gura/cards/TidalSweep.png",
+        "C07" => "res://Gura/cards/BaredFangs.png",
+        "C12" => "res://Gura/cards/EverydayStream.png",
+        "U27" => "res://Gura/cards/ChumbudClub.png",
         _ => null,
     };
     public override string? CustomPortraitPath => IllustrationPath ?? base.CustomPortraitPath;
