@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,34 +12,40 @@ namespace Gura;
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U01() : BetaCard("U01", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 6), new DynamicVar("Rate", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardDamage("Damage", 6), new DynamicVar("Rate", 2)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Rate"].UpgradeValueBy(1);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        State.Generated * Number("Rate");
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + State.Generated * Number("Rate"));
+        await Hit(ctx, play, AttackAmount(play, play.Target));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U02() : BetaCard("U02", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 4), new CardDamage("Damage", 6)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(4);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        State.FansPlayed;
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + State.FansPlayed);
+        await Hit(ctx, play, AttackAmount(play, play.Target));
         if (State.FansThisTurn == 0) return;
-        if (Blue(play)) await Guard(play, 4);
+        if (Blue(play)) await Guard(play, Number("Block"));
         if (Red(play)) await EnemyDebuff<VulnerablePower>(ctx, play.Target, 1);
     }
 }
@@ -46,16 +53,19 @@ public sealed class U02() : BetaCard("U02", 1, 1, CardType.Attack, CardRarity.Un
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U03() : BetaCard("U03", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardDamage("Damage", 5)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(4);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (blue ? Me.Block : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + (Blue(play) ? Me.Block : 0));
+        await Hit(ctx, play, AttackAmount(play, play.Target));
         if (Red(play)) await EnemyDebuff<VulnerablePower>(ctx, play.Target, 2);
     }
 }
@@ -63,7 +73,7 @@ public sealed class U03() : BetaCard("U03", 1, 1, CardType.Attack, CardRarity.Un
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U04() : BetaCard("U04", 2, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 5), new CardDamage("Damage", 3)];
 
     protected override void UpgradeNumbers()
     {
@@ -73,7 +83,7 @@ public sealed class U04() : BetaCard("U04", 2, 2, CardType.Attack, CardRarity.Un
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
         await Hit(ctx, play, Number("Damage"), 5, repeatable: true);
-        if (Blue(play)) await Guard(play, 5);
+        if (Blue(play)) await Guard(play, Number("Block"));
         if (Red(play)) await EnemyDebuff<VulnerablePower>(ctx, play.Target, 1);
     }
 }
@@ -81,7 +91,7 @@ public sealed class U04() : BetaCard("U04", 2, 2, CardType.Attack, CardRarity.Un
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U05() : BetaCard("U05", 3, 3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, melody: true, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 28), new DynamicVar("Splash", 10)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 6), new CardDamage("Damage", 28), new CardDamage("Splash", 10)];
 
     protected override void UpgradeNumbers()
     {
@@ -89,68 +99,79 @@ public sealed class U05() : BetaCard("U05", 3, 3, CardType.Attack, CardRarity.Un
         DynamicVars["Splash"].UpgradeValueBy(3);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (red ? 4 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
         var others = Enemies.Where(enemy => enemy != play.Target).ToArray();
-        await Hit(ctx, play, Number("Damage") + (Red(play) ? 4 : 0));
+        await Hit(ctx, play, AttackAmount(play, play.Target));
         foreach (var enemy in others) await Hit(ctx, play, Number("Splash"), target: enemy);
-        if (Blue(play)) await Guard(play, 6);
+        if (Blue(play)) await Guard(play, Number("Block"));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U06() : BetaCard("U06", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 4), new CardDamage("Damage", 6)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(3);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        Hand.Cards.OfType<BetaFan>().Count() * (red ? 4 : 3);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + Hand.Cards.OfType<BetaFan>().Count() * (Red(play) ? 4 : 3));
-        if (Blue(play)) await Guard(play, 4);
+        await Hit(ctx, play, AttackAmount(play, play.Target));
+        if (Blue(play)) await Guard(play, Number("Block"));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U07() : BetaCard("U07", 0, 0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardDamage("Damage", 4)];
+
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (blue && Me.Block >= 12 ? 6 : 0) + (red && target?.HasPower<VulnerablePower>() == true ? 4 : 0);
 
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        bool blue = Blue(play) && Me.Block >= 12;
-        bool red = Red(play) && play.Target?.GetPower<VulnerablePower>() != null;
-        await Hit(ctx, play, Number("Damage") + (blue ? 6 : 0) + (red ? 4 : 0));
-        if (Up && (blue || red)) await Draw(ctx);
+        decimal damage = AttackAmount(play, play.Target);
+        await Hit(ctx, play, damage);
+        if (Up && damage > Number("Damage")) await Draw(ctx);
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U08() : BetaCard("U08", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 8)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 2), new CardDamage("Damage", 8)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(3);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (red ? 2 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + (Red(play) ? 2 : 0));
+        await Hit(ctx, play, AttackAmount(play, play.Target));
         if (State.SwitchedThisTurn) await Draw(ctx, 2);
-        if (Blue(play)) await Guard(play, 2);
+        if (Blue(play)) await Guard(play, Number("Block"));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U09() : BetaCard("U09", 2, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, retain: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 16)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 8), new CardDamage("Damage", 16)];
 
     protected override void UpgradeNumbers()
     {
@@ -161,7 +182,7 @@ public sealed class U09() : BetaCard("U09", 2, 2, CardType.Attack, CardRarity.Un
     {
         bool attacking = play.Target != null && Attacking(play.Target);
         await Hit(ctx, play, Number("Damage"));
-        await Guard(play, 8);
+        await Guard(play, Number("Block"));
         if (attacking && Blue(play)) await EnemyDebuff<WeakPower>(ctx, play.Target, 2);
         if (attacking && Red(play)) await EnemyDebuff<PiercingWailPower>(ctx, play.Target, 3);
     }
@@ -170,17 +191,20 @@ public sealed class U09() : BetaCard("U09", 2, 2, CardType.Attack, CardRarity.Un
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U10() : BetaCard("U10", 2, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies, melody: true, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 12)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 4), new CardDamage("Damage", 12)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(3);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (blue ? Math.Floor(Me.Block / 2m) : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await All(ctx, play, Number("Damage") + (Blue(play) ? Math.Floor(Me.Block / 2m) : 0));
-        if (Blue(play)) await Guard(play, 4);
+        await All(ctx, play, AttackAmount(play, play.Target));
+        if (Blue(play)) await Guard(play, Number("Block"));
         if (Red(play)) foreach (var enemy in Enemies.ToArray()) await EnemyDebuff<VulnerablePower>(ctx, enemy, 1);
     }
 }
@@ -188,33 +212,39 @@ public sealed class U10() : BetaCard("U10", 2, 2, CardType.Attack, CardRarity.Un
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U11() : BetaCard("U11", 0, 0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, melody: true, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 1), new CardDamage("Damage", 5)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(2);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (red ? 1 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + (Red(play) ? 1 : 0));
-        if (Blue(play)) await Guard(play, 1);
+        await Hit(ctx, play, AttackAmount(play, play.Target));
+        if (Blue(play)) await Guard(play, Number("Block"));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U12() : BetaCard("U12", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 6), new DynamicVar("Rate", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardDamage("Damage", 6), new DynamicVar("Rate", 2)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Rate"].UpgradeValueBy(1);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        State.LowReprises * Number("Rate");
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + State.LowReprises * Number("Rate"));
+        await Hit(ctx, play, AttackAmount(play, play.Target));
     }
 }
 
@@ -275,7 +305,7 @@ public sealed class U15() : BetaCard("U15", 0, 0, CardType.Skill, CardRarity.Unc
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U16() : BetaCard("U16", 2, 2, CardType.Skill, CardRarity.Uncommon, TargetType.Self, melody: true, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Fans", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 3), new DynamicVar("Fans", 3)];
 
     protected override void UpgradeNumbers()
     {
@@ -285,7 +315,7 @@ public sealed class U16() : BetaCard("U16", 2, 2, CardType.Skill, CardRarity.Unc
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
         await Fans(ctx, Count("Fans"));
-        if (Blue(play)) await Guard(play, 3);
+        if (Blue(play)) await Guard(play, Number("Block"));
         if (Red(play)) await RandomHit(ctx, 5);
     }
 }
@@ -293,7 +323,7 @@ public sealed class U16() : BetaCard("U16", 2, 2, CardType.Skill, CardRarity.Unc
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U17() : BetaCard("U17", 1, 1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 3)];
 
     protected override void UpgradeNumbers()
     {
@@ -310,16 +340,18 @@ public sealed class U17() : BetaCard("U17", 1, 1, CardType.Skill, CardRarity.Unc
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U18() : BetaCard("U18", 2, 2, CardType.Skill, CardRarity.Uncommon, TargetType.Self, melody: true, dual: true, retain: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 15)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 15)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Block"].UpgradeValueBy(5);
     }
 
+    protected override decimal BlockBonus(bool blue, bool red) => (blue ? 2 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Guard(play, Number("Block") + (Blue(play) ? 2 : 0));
+        await Guard(play, BlockAmount(play));
         if (Red(play)) await NextDraw(ctx, 1);
     }
 }
@@ -327,7 +359,7 @@ public sealed class U18() : BetaCard("U18", 2, 2, CardType.Skill, CardRarity.Unc
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U19() : BetaCard("U19", 1, 1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, dual: true, exhaust: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Strength", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 3), new DynamicVar("Strength", 2)];
 
     protected override void UpgradeNumbers()
     {
@@ -337,7 +369,7 @@ public sealed class U19() : BetaCard("U19", 1, 1, CardType.Skill, CardRarity.Unc
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
         await Buff<StrengthPower>(ctx, Number("Strength"));
-        if (Blue(play)) await Guard(play, 3);
+        if (Blue(play)) await Guard(play, Number("Block"));
         if (Red(play)) await RandomHit(ctx, 3);
     }
 }
@@ -373,33 +405,36 @@ public sealed class U21() : BetaCard("U21", 1, 1, CardType.Skill, CardRarity.Unc
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U22() : BetaCard("U22", 1, 1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 6)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Block"].UpgradeValueBy(3);
     }
 
+    protected override decimal BlockBonus(bool blue, bool red) => (blue ? 3 : 0) + (red ? 3 * State.AttacksThisTurn : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        int bonus = (Blue(play) ? 3 : 0) + (Red(play) ? 3 * State.AttacksThisTurn : 0);
-        await Guard(play, Number("Block") + bonus);
+        await Guard(play, BlockAmount(play));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U23() : BetaCard("U23", 1, 1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 4)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Block"].UpgradeValueBy(3);
     }
 
+    protected override decimal BlockBonus(bool blue, bool red) => (blue ? 2 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Guard(play, Number("Block") + (Blue(play) ? 2 : 0));
+        await Guard(play, BlockAmount(play));
         if (Hand.Cards.Count < BetaCombat.HandLimit)
         {
             var pile = PileType.Draw.GetPile(Owner);
@@ -414,28 +449,32 @@ public sealed class U23() : BetaCard("U23", 1, 1, CardType.Skill, CardRarity.Unc
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U24() : BetaCard("U24", 1, 0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, block: true)
 {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 6)];
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
         if (State.MelodyCost == 0) await State.Reprise(ctx, 2);
-        else await Guard(play, 6);
+        else await Guard(play, Number("Block"));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U25() : BetaCard("U25", 2, 2, CardType.Skill, CardRarity.Uncommon, TargetType.Self, block: true)
 {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("ExtraBlock", 3), new CardBlock("Block", 12)];
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        if (State.Melody == null) await Guard(play, 12);
+        if (State.Melody == null) await Guard(play, Number("Block"));
         else await State.Reprise(ctx);
-        if (Up) await Guard(play, 3);
+        if (Up) await Guard(play, Number("ExtraBlock"));
     }
 }
 
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class U26() : BetaCard("U26", 3, 3, CardType.Skill, CardRarity.Uncommon, TargetType.Self, melody: true, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 10)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("ExtraBlock", 5), new CardBlock("Block", 10)];
 
     protected override void UpgradeNumbers()
     {
@@ -446,7 +485,7 @@ public sealed class U26() : BetaCard("U26", 3, 3, CardType.Skill, CardRarity.Unc
     {
         await Guard(play, Number("Block"));
         await Guard(play, Number("Block"));
-        if (Blue(play)) await Guard(play, 5);
+        if (Blue(play)) await Guard(play, Number("ExtraBlock"));
         if (Red(play)) await Draw(ctx);
     }
 }

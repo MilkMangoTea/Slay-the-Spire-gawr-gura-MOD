@@ -25,5 +25,8 @@
   "GURA_RELIC_REFLECT_RECORD.flavor": "Reflect 唱片",
   "GURA_RELIC_A_RELIC.title": "a",
   "GURA_RELIC_A_RELIC.description": "本场战斗每累计打出3张实际支付0点能量的卡牌，抽1张牌。",
-  "GURA_RELIC_A_RELIC.flavor": "a"
+  "GURA_RELIC_A_RELIC.flavor": "a",
+  "GURA_RELIC_NEW_JOURNEY.title": "新的旅程",
+  "GURA_RELIC_NEW_JOURNEY.description": "当你的生命值将要降低至[blue]0[/blue]或以下时，回复到最大生命值的[green]{Heal}%[/green]（仅能起效一次）。 以 Saba 的形象重生。",
+  "GURA_RELIC_NEW_JOURNEY.flavor": "新的旅程"
 }

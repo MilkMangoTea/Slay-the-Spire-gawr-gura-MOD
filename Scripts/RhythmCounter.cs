@@ -16,7 +16,7 @@ internal static class RhythmCounter
         var energy = __instance.GetNode<Control>("Label");
         var label = new Label
         {
-            Name = "GuraFormAndMelody",
+            Name = "GuraMelody",
             MouseFilter = Control.MouseFilterEnum.Ignore,
             Position = energy.Position + new Vector2(energy.Size.X + 6, 0),
             VerticalAlignment = VerticalAlignment.Center,
@@ -28,7 +28,7 @@ internal static class RhythmCounter
 
         void Refresh()
         {
-            label.Text = state == null ? "" : state.HudText;
+            label.Text = state?.Melody?.Title ?? "";
         }
         void Attach(PowerModel power)
         {

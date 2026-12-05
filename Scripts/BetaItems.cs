@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Saves.Runs;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -55,6 +57,38 @@ public sealed class ReflectRecord() : BetaRelic(RelicRarity.Rare);
 
 [RegisterRelic(typeof(GuraRelicPool))]
 public sealed class ARelic() : BetaRelic(RelicRarity.Shop);
+
+[RegisterRelic(typeof(GuraRelicPool))]
+public sealed class NewJourney() : BetaRelic(RelicRarity.Rare)
+{
+    public override string CustomIconPath => "res://Gura/relics/NewJourney.png";
+    public override string CustomIconOutlinePath => "res://Gura/relics/NewJourneyOutline.png";
+    private bool reborn;
+    public override bool IsUsedUp => Reborn;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HealVar(50)];
+
+    [SavedProperty]
+    public bool Reborn
+    {
+        get => reborn;
+        set
+        {
+            AssertMutable();
+            reborn = value;
+            if (value) Status = RelicStatus.Disabled;
+        }
+    }
+
+    public override bool ShouldDieLate(Creature creature) => creature != Owner.Creature || Reborn;
+
+    public override async Task AfterPreventingDeath(Creature creature)
+    {
+        Flash();
+        Reborn = true;
+        await CreatureCmd.Heal(creature, Math.Max(1, decimal.Floor(creature.MaxHp * DynamicVars.Heal.BaseValue / 100)));
+        BattleAppearance.Refresh(creature);
+    }
+}
 
 public abstract class BetaPotion(PotionRarity rarity) : ModPotionTemplate
 {

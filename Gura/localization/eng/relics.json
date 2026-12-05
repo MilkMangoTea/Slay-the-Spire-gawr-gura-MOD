@@ -25,5 +25,8 @@
   "GURA_RELIC_REFLECT_RECORD.flavor": "Reflect Record",
   "GURA_RELIC_A_RELIC.title": "a",
   "GURA_RELIC_A_RELIC.description": "For every 3 cards you play spending 0 Energy this combat, draw 1 card.",
-  "GURA_RELIC_A_RELIC.flavor": "a"
+  "GURA_RELIC_A_RELIC.flavor": "a",
+  "GURA_RELIC_NEW_JOURNEY.title": "A New Journey",
+  "GURA_RELIC_NEW_JOURNEY.description": "When your HP would be reduced to [blue]0[/blue], heal to [green]{Heal}%[/green] of your Max HP instead (works once). Return as Saba.",
+  "GURA_RELIC_NEW_JOURNEY.flavor": "A New Journey"
 }

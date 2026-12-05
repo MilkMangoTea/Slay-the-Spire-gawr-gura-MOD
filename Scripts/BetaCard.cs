@@ -17,7 +17,7 @@ using STS2RitsuLib.Keywords;
 
 namespace Gura;
 
-public abstract class BetaCard(string code, int cost, int upgradedCost, CardType type, CardRarity rarity,
+public abstract partial class BetaCard(string code, int cost, int upgradedCost, CardType type, CardRarity rarity,
     TargetType target, bool melody = false, bool dual = false, bool retain = false, bool exhaust = false,
     bool block = false) : ModCardTemplate(Math.Max(0, cost), type, rarity, target, showInCardLibrary: code != "Choice")
 {

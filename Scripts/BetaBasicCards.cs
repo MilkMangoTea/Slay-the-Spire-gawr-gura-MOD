@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,7 +14,7 @@ namespace Gura;
 public sealed class B01() : BetaCard("B01", 1, 1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardDamage("Damage", 6)];
 
     protected override void UpgradeNumbers()
     {
@@ -31,7 +32,7 @@ public sealed class B01() : BetaCard("B01", 1, 1, CardType.Attack, CardRarity.Ba
 public sealed class B02() : BetaCard("B02", 1, 1, CardType.Skill, CardRarity.Basic, TargetType.Self, block: true)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 5)];
 
     protected override void UpgradeNumbers()
     {
@@ -49,17 +50,20 @@ public sealed class B02() : BetaCard("B02", 1, 1, CardType.Skill, CardRarity.Bas
 [RegisterArchaicToothTranscendence(typeof(A01))]
 public sealed class B03() : BetaCard("B03", 1, 1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 9)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 3), new CardDamage("Damage", 9)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(3);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (red ? 3 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + (Red(play) ? 3 : 0));
-        if (Blue(play)) await Guard(play, 3);
+        await Hit(ctx, play, AttackAmount(play, play.Target));
+        if (Blue(play)) await Guard(play, Number("Block"));
     }
 }
 
@@ -67,7 +71,7 @@ public sealed class B03() : BetaCard("B03", 1, 1, CardType.Attack, CardRarity.Ba
 [RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
 public sealed class B04() : BetaCard("B04", 1, 1, CardType.Skill, CardRarity.Basic, TargetType.Self, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", 6)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 6)];
 
     protected override void UpgradeNumbers()
     {

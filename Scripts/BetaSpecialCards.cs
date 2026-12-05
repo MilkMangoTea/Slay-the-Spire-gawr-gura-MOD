@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,7 +13,7 @@ namespace Gura;
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class M01() : BetaCard("M01", 1, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 8)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 5), new CardDamage("Damage", 8)];
 
     protected override void UpgradeNumbers()
     {
@@ -24,7 +25,7 @@ public sealed class M01() : BetaCard("M01", 1, 1, CardType.Attack, CardRarity.Un
         var ally = await BetaChoice.Ally(ctx, Owner);
         await Hit(ctx, play, Number("Damage"));
         if (ally?.Player is not { } player) return;
-        if (Blue(play)) await Guard(play, 5, ally);
+        if (Blue(play)) await Guard(play, Number("Block"), ally);
         if (Red(play)) await CardPileCmd.Draw(ctx, player);
     }
 }
@@ -94,17 +95,20 @@ public sealed class M05() : BetaCard("M05", 1, 1, CardType.Skill, CardRarity.Rar
 [RegisterCard(typeof(GuraCardPool))]
 public sealed class A01() : BetaCard("A01", 1, 1, CardType.Attack, CardRarity.Ancient, TargetType.AnyEnemy, dual: true, block: true)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Damage", 12)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardBlock("Block", 5), new CardDamage("Damage", 12)];
 
     protected override void UpgradeNumbers()
     {
         DynamicVars["Damage"].UpgradeValueBy(4);
     }
 
+    protected override decimal AttackBonus(bool blue, bool red, Creature? target) =>
+        (red ? 5 : 0);
+
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        await Hit(ctx, play, Number("Damage") + (Red(play) ? 5 : 0));
-        if (Blue(play)) await Guard(play, 5);
+        await Hit(ctx, play, AttackAmount(play, play.Target));
+        if (Blue(play)) await Guard(play, Number("Block"));
     }
 }
 

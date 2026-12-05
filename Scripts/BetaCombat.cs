@@ -25,7 +25,10 @@ internal static class BetaCombatStart
         if (combatState == null) return;
         var context = new ThrowingPlayerChoiceContext();
         foreach (var player in combatState.Players.Where(p => p.Character is GuraCharacter))
+        {
+            await PowerCmd.Apply<BlueForm>(context, player.Creature, 1, player.Creature, null);
             await PowerCmd.Apply<BetaCombat>(context, player.Creature, 1, player.Creature, null);
+        }
     }
 }
 
@@ -36,7 +39,7 @@ public sealed class BetaCombat : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Single;
     public override string CustomIconPath => "res://Gura/powers/Rhythm.png";
     public override string CustomBigIconPath => CustomIconPath;
-    public bool Red { get; private set; }
+    public bool Red => Owner.HasPower<RedForm>();
     public bool SwitchedThisTurn { get; private set; }
     public bool PlayedMelodyThisTurn { get; private set; }
     public int Generated { get; private set; }
@@ -76,19 +79,16 @@ public sealed class BetaCombat : ModPowerTemplate
     private int zeroEnergyCards;
     private int recordReprises;
 
-    public string HudText => $"{(Red ? "\u2666" : "\u25c6")} {Melody?.Title ?? "\u2014"}";
-    public override int DisplayAmount => Red ? 2 : 1;
     public override LocString Description
     {
         get
         {
             var description = base.Description;
-            description.Add("Form", new LocString("powers", Id.Entry + (Red ? ".red" : ".blue")).GetFormattedText());
-            description.Add("Melody", Melody?.Title ?? "��");
+            description.Add("Melody", Melody?.Title ?? "—");
             description.Add("Generated", Generated);
             description.Add("Played", FansPlayed);
             var active = powers.Values.SelectMany(cards => cards).Select(card => card.Title).ToArray();
-            description.Add("Active", active.Length == 0 ? "��" : string.Join(", ", active));
+            description.Add("Active", active.Length == 0 ? "—" : string.Join(", ", active));
             return description;
         }
     }
@@ -111,30 +111,28 @@ public sealed class BetaCombat : ModPowerTemplate
         return count % threshold == 0;
     }
 
-    // Cancel the inactive native modifier and add it to the active stat.
-    // The actual Strength/Dexterity powers keep their original stacks and expiration.
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
-        dealer == Owner && props.IsPoweredAttack()
-            ? (Red ? Owner.GetPower<DexterityPower>()?.Amount ?? 0 : -(Owner.GetPower<StrengthPower>()?.Amount ?? 0))
-            : 0;
+    internal bool BothBranchesReady => UsedThisTurn.Contains("R23-prime");
+    internal int StrengthOnSwitch => Cards("R22").Count() + Cards("U32").Count(c => progress.GetValueOrDefault(c) == 1);
 
     public override decimal ModifyBlockAdditive(Creature target, decimal amount, ValueProp props,
-        CardModel? cardSource, CardPlay? cardPlay)
-    {
-        if ((cardSource == null ? target != Owner : cardSource.Owner.Creature != Owner)
-            || !props.IsPoweredCardOrMonsterMoveBlock()) return 0;
-        decimal formAdjustment = Red ? -(Owner.GetPower<DexterityPower>()?.Amount ?? 0) :
-            Owner.GetPower<StrengthPower>()?.Amount ?? 0;
-        return formAdjustment + (cardSource is BetaFan ? FanBlockBonus : 0);
-    }
+        CardModel? cardSource, CardPlay? cardPlay) =>
+        cardSource is BetaFan && cardSource.Owner == Player && props.IsPoweredCardOrMonsterMoveBlock() ? FanBlockBonus : 0;
 
     internal async Task SetRed(PlayerChoiceContext context, bool red, CardModel? source)
     {
         if (Red == red) return;
-        Red = red;
+        if (red)
+        {
+            await PowerCmd.Remove<BlueForm>(Owner);
+            await PowerCmd.Apply<RedForm>(context, Owner, 1, Owner, source);
+        }
+        else
+        {
+            await PowerCmd.Remove<RedForm>(Owner);
+            await PowerCmd.Apply<BlueForm>(context, Owner, 1, Owner, source);
+        }
+        BattleAppearance.Refresh(Owner);
         SwitchedThisTurn = true;
-        InvokeDisplayAmountChanged();
         if (Has("R23") && UsedThisTurn.Add("R23")) UsedThisTurn.Add("R23-prime");
         foreach (var card in Cards("U32"))
         {
