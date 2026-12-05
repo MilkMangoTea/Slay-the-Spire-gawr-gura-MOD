@@ -127,6 +127,7 @@
     },
     {
       "id": "C01",
+      "portrait_path": "res://Gura/cards/SharkHello.png",
       "name": "鲨鱼问候",
       "type": "攻击",
       "rarity": "普通",
@@ -151,6 +152,7 @@
     },
     {
       "id": "C02",
+      "portrait_path": "res://Gura/cards/SnapBite.png",
       "name": "撕咬",
       "type": "攻击",
       "rarity": "普通",
@@ -175,6 +177,7 @@
     },
     {
       "id": "C03",
+      "portrait_path": "res://Gura/cards/ReefHunt.png",
       "name": "捕猎",
       "type": "攻击",
       "rarity": "普通",
@@ -250,6 +253,7 @@
     },
     {
       "id": "C06",
+      "portrait_path": "res://Gura/cards/AbyssalLunge.png",
       "name": "深海突刺",
       "type": "攻击",
       "rarity": "普通",
@@ -300,6 +304,7 @@
     },
     {
       "id": "C08",
+      "portrait_path": "res://Gura/cards/TailFinSlap.png",
       "name": "尾鳍拍击",
       "type": "攻击",
       "rarity": "普通",
@@ -324,6 +329,7 @@
     },
     {
       "id": "C09",
+      "portrait_path": "res://Gura/cards/SingAlong.png",
       "name": "跟唱",
       "type": "攻击",
       "rarity": "普通",
@@ -348,6 +354,7 @@
     },
     {
       "id": "C10",
+      "portrait_path": "res://Gura/cards/Slipstream.png",
       "name": "疾游",
       "type": "攻击",
       "rarity": "普通",
@@ -372,6 +379,7 @@
     },
     {
       "id": "C11",
+      "portrait_path": "res://Gura/cards/FirstMeeting.png",
       "name": "初次见面",
       "type": "技能",
       "rarity": "普通",
@@ -422,6 +430,7 @@
     },
     {
       "id": "C13",
+      "portrait_path": "res://Gura/cards/BackOnAir.png",
       "name": "久违的开播",
       "type": "技能",
       "rarity": "普通",
@@ -446,6 +455,7 @@
     },
     {
       "id": "C14",
+      "portrait_path": "res://Gura/cards/MemeWave.png",
       "name": "Meme",
       "type": "技能",
       "rarity": "普通",
@@ -470,6 +480,7 @@
     },
     {
       "id": "C15",
+      "portrait_path": "res://Gura/cards/AgainstTheCurrent.png",
       "name": "逆流",
       "type": "技能",
       "rarity": "普通",
@@ -495,6 +506,7 @@
     },
     {
       "id": "C16",
+      "portrait_path": "res://Gura/cards/ReturnToCalm.png",
       "name": "理智回归",
       "type": "技能",
       "rarity": "普通",
@@ -519,6 +531,7 @@
     },
     {
       "id": "C17",
+      "portrait_path": "res://Gura/cards/SharkShuffle.png",
       "name": "鲨鲨舞",
       "type": "技能",
       "rarity": "普通",
@@ -544,6 +557,7 @@
     },
     {
       "id": "C18",
+      "portrait_path": "res://Gura/cards/CountryTide.png",
       "name": "乡村音乐",
       "type": "技能",
       "rarity": "普通",
@@ -569,6 +583,7 @@
     },
     {
       "id": "C19",
+      "portrait_path": "res://Gura/cards/SoftHumming.png",
       "name": "轻声哼唱",
       "type": "技能",
       "rarity": "普通",
@@ -593,6 +608,7 @@
     },
     {
       "id": "C20",
+      "portrait_path": "res://Gura/cards/DeepLullaby.png",
       "name": "海底摇篮曲",
       "type": "技能",
       "rarity": "普通",
@@ -618,6 +634,7 @@
     },
     {
       "id": "U01",
+      "portrait_path": "res://Gura/cards/DiehardSupport.png",
       "name": "铁杆应援",
       "type": "攻击",
       "rarity": "罕见",
@@ -642,6 +659,7 @@
     },
     {
       "id": "U02",
+      "portrait_path": "res://Gura/cards/CheeringRiposte.png",
       "name": "应援回击",
       "type": "攻击",
       "rarity": "罕见",
@@ -666,6 +684,7 @@
     },
     {
       "id": "U03",
+      "portrait_path": "res://Gura/cards/CrushingDepth.png",
       "name": "深海重压",
       "type": "攻击",
       "rarity": "罕见",
@@ -690,6 +709,7 @@
     },
     {
       "id": "U04",
+      "portrait_path": "res://Gura/cards/RendingFrenzy.png",
       "name": "疯狂撕裂",
       "type": "攻击",
       "rarity": "罕见",
@@ -714,6 +734,7 @@
     },
     {
       "id": "U05",
+      "portrait_path": "res://Gura/cards/AbyssalBeast.png",
       "name": "深海巨兽",
       "type": "攻击",
       "rarity": "罕见",
@@ -739,6 +760,7 @@
     },
     {
       "id": "U06",
+      "portrait_path": "res://Gura/cards/FanMeet.png",
       "name": "粉丝见面会",
       "type": "攻击",
       "rarity": "罕见",
@@ -763,6 +785,7 @@
     },
     {
       "id": "U07",
+      "portrait_path": "res://Gura/cards/CheeringBeat.png",
       "name": "应援节拍",
       "type": "攻击",
       "rarity": "罕见",
@@ -788,6 +811,7 @@
     },
     {
       "id": "U08",
+      "portrait_path": "res://Gura/cards/MirrorAmbush.png",
       "name": "镜像袭击",
       "type": "攻击",
       "rarity": "罕见",
@@ -812,6 +836,7 @@
     },
     {
       "id": "U09",
+      "portrait_path": "res://Gura/cards/Downbeat.png",
       "name": "重拍",
       "type": "攻击",
       "rarity": "罕见",
@@ -836,6 +861,7 @@
     },
     {
       "id": "U10",
+      "portrait_path": "res://Gura/cards/Wavebreaker.png",
       "name": "破浪",
       "type": "攻击",
       "rarity": "罕见",
@@ -861,6 +887,7 @@
     },
     {
       "id": "U11",
+      "portrait_path": "res://Gura/cards/OffKey.png",
       "name": "跑调",
       "type": "攻击",
       "rarity": "罕见",
@@ -886,6 +913,7 @@
     },
     {
       "id": "U12",
+      "portrait_path": "res://Gura/cards/MelodicCombo.png",
       "name": "旋律连击",
       "type": "攻击",
       "rarity": "罕见",
@@ -910,6 +938,7 @@
     },
     {
       "id": "U13",
+      "portrait_path": "res://Gura/cards/StreamTeaser.png",
       "name": "直播预告",
       "type": "技能",
       "rarity": "罕见",
@@ -934,6 +963,7 @@
     },
     {
       "id": "U14",
+      "portrait_path": "res://Gura/cards/HighlightCut.png",
       "name": "直播剪辑",
       "type": "技能",
       "rarity": "罕见",
@@ -958,6 +988,7 @@
     },
     {
       "id": "U15",
+      "portrait_path": "res://Gura/cards/SharkMath.png",
       "name": "数学",
       "type": "技能",
       "rarity": "罕见",
@@ -982,6 +1013,7 @@
     },
     {
       "id": "U16",
+      "portrait_path": "res://Gura/cards/KaraokeNight.png",
       "name": "歌回",
       "type": "技能",
       "rarity": "罕见",
@@ -1007,6 +1039,7 @@
     },
     {
       "id": "U17",
+      "portrait_path": "res://Gura/cards/FoamBarrier.png",
       "name": "浪花屏障",
       "type": "技能",
       "rarity": "罕见",
@@ -1032,6 +1065,7 @@
     },
     {
       "id": "U18",
+      "portrait_path": "res://Gura/cards/HoodRetreat.png",
       "name": "缩进兜帽",
       "type": "技能",
       "rarity": "罕见",
@@ -1057,6 +1091,7 @@
     },
     {
       "id": "U19",
+      "portrait_path": "res://Gura/cards/VocalWarmup.png",
       "name": "练声",
       "type": "技能",
       "rarity": "罕见",
@@ -1081,6 +1116,7 @@
     },
     {
       "id": "U20",
+      "portrait_path": "res://Gura/cards/Reversal.png",
       "name": "反转",
       "type": "技能",
       "rarity": "罕见",
@@ -1105,6 +1141,7 @@
     },
     {
       "id": "U21",
+      "portrait_path": "res://Gura/cards/MirrorWalk.png",
       "name": "镜中穿行",
       "type": "技能",
       "rarity": "罕见",
@@ -1129,6 +1166,7 @@
     },
     {
       "id": "U22",
+      "portrait_path": "res://Gura/cards/ChatCheers.png",
       "name": "弹幕加油",
       "type": "技能",
       "rarity": "罕见",
@@ -1153,6 +1191,7 @@
     },
     {
       "id": "U23",
+      "portrait_path": "res://Gura/cards/Soundcheck.png",
       "name": "试音",
       "type": "技能",
       "rarity": "罕见",
@@ -1177,6 +1216,7 @@
     },
     {
       "id": "U24",
+      "portrait_path": "res://Gura/cards/ChoirRehearsal.png",
       "name": "合唱练习",
       "type": "技能",
       "rarity": "罕见",
@@ -1201,6 +1241,7 @@
     },
     {
       "id": "U25",
+      "portrait_path": "res://Gura/cards/HarmonyLine.png",
       "name": "和声",
       "type": "技能",
       "rarity": "罕见",
@@ -1225,6 +1266,7 @@
     },
     {
       "id": "U26",
+      "portrait_path": "res://Gura/cards/OceanHibernation.png",
       "name": "海底冬眠",
       "type": "技能",
       "rarity": "罕见",
@@ -1275,6 +1317,7 @@
     },
     {
       "id": "U28",
+      "portrait_path": "res://Gura/cards/LoyalViewer.png",
       "name": "忠实观众",
       "type": "能力",
       "rarity": "罕见",
@@ -1299,6 +1342,7 @@
     },
     {
       "id": "U29",
+      "portrait_path": "res://Gura/cards/CallAndResponse.png",
       "name": "打Call",
       "type": "能力",
       "rarity": "罕见",
@@ -1323,6 +1367,7 @@
     },
     {
       "id": "U30",
+      "portrait_path": "res://Gura/cards/StillHeart.png",
       "name": "平静之心",
       "type": "能力",
       "rarity": "罕见",
@@ -1347,6 +1392,7 @@
     },
     {
       "id": "U31",
+      "portrait_path": "res://Gura/cards/HuntingInstinct.png",
       "name": "猎杀本能",
       "type": "能力",
       "rarity": "罕见",
@@ -1371,6 +1417,7 @@
     },
     {
       "id": "U32",
+      "portrait_path": "res://Gura/cards/OtherSelf.png",
       "name": "镜像人格",
       "type": "能力",
       "rarity": "罕见",
@@ -1395,6 +1442,7 @@
     },
     {
       "id": "U33",
+      "portrait_path": "res://Gura/cards/BloodScent.png",
       "name": "嗜血",
       "type": "能力",
       "rarity": "罕见",
@@ -1419,6 +1467,7 @@
     },
     {
       "id": "U34",
+      "portrait_path": "res://Gura/cards/RhythmAce.png",
       "name": "音游大师",
       "type": "能力",
       "rarity": "罕见",
@@ -1443,6 +1492,7 @@
     },
     {
       "id": "U35",
+      "portrait_path": "res://Gura/cards/Accompaniment.png",
       "name": "伴奏",
       "type": "能力",
       "rarity": "罕见",
@@ -1467,6 +1517,7 @@
     },
     {
       "id": "R01",
+      "portrait_path": "res://Gura/cards/ArenaConcert.png",
       "name": "大型演唱会",
       "type": "攻击",
       "rarity": "稀有",
@@ -1492,6 +1543,7 @@
     },
     {
       "id": "R02",
+      "portrait_path": "res://Gura/cards/BestAudience.png",
       "name": "最好的观众",
       "type": "攻击",
       "rarity": "稀有",
@@ -1516,6 +1568,7 @@
     },
     {
       "id": "R03",
+      "portrait_path": "res://Gura/cards/GreatWave.png",
       "name": "巨浪",
       "type": "攻击",
       "rarity": "稀有",
@@ -1541,6 +1594,7 @@
     },
     {
       "id": "R04",
+      "portrait_path": "res://Gura/cards/ScarletTempest.png",
       "name": "赤色风暴",
       "type": "攻击",
       "rarity": "稀有",
@@ -1565,6 +1619,7 @@
     },
     {
       "id": "R05",
+      "portrait_path": "res://Gura/cards/CrimsonDread.png",
       "name": "血色威慑",
       "type": "技能",
       "rarity": "稀有",
@@ -1590,6 +1645,7 @@
     },
     {
       "id": "R06",
+      "portrait_path": "res://Gura/cards/CrossedTides.png",
       "name": "交错斩击",
       "type": "攻击",
       "rarity": "稀有",
@@ -1614,6 +1670,7 @@
     },
     {
       "id": "R07",
+      "portrait_path": "res://Gura/cards/FinalNumber.png",
       "name": "压轴演出",
       "type": "攻击",
       "rarity": "稀有",
@@ -1639,6 +1696,7 @@
     },
     {
       "id": "R08",
+      "portrait_path": "res://Gura/cards/SharkDebut.png",
       "name": "A~",
       "type": "技能",
       "rarity": "稀有",
@@ -1663,6 +1721,7 @@
     },
     {
       "id": "R09",
+      "portrait_path": "res://Gura/cards/AfterTheShow.png",
       "name": "曲终人散",
       "type": "技能",
       "rarity": "稀有",
@@ -1687,6 +1746,7 @@
     },
     {
       "id": "R10",
+      "portrait_path": "res://Gura/cards/AnniversaryStream.png",
       "name": "纪念回",
       "type": "技能",
       "rarity": "稀有",
@@ -1712,6 +1772,7 @@
     },
     {
       "id": "R11",
+      "portrait_path": "res://Gura/cards/DeepSeaShelter.png",
       "name": "深海庇护",
       "type": "技能",
       "rarity": "稀有",
@@ -1736,6 +1797,7 @@
     },
     {
       "id": "R12",
+      "portrait_path": "res://Gura/cards/Unmasked.png",
       "name": "卸下面具",
       "type": "技能",
       "rarity": "稀有",
@@ -1760,6 +1822,7 @@
     },
     {
       "id": "R13",
+      "portrait_path": "res://Gura/cards/SoaringVoice.png",
       "name": "高歌",
       "type": "技能",
       "rarity": "稀有",
@@ -1784,6 +1847,7 @@
     },
     {
       "id": "R14",
+      "portrait_path": "res://Gura/cards/EncoreCurtain.png",
       "name": "安可",
       "type": "技能",
       "rarity": "稀有",
@@ -1808,6 +1872,7 @@
     },
     {
       "id": "R15",
+      "portrait_path": "res://Gura/cards/Improvisation.png",
       "name": "即兴发挥",
       "type": "技能",
       "rarity": "稀有",
@@ -1832,6 +1897,7 @@
     },
     {
       "id": "R16",
+      "portrait_path": "res://Gura/cards/AshAgain.png",
       "name": "Ash Again",
       "type": "技能",
       "rarity": "稀有",
@@ -1856,6 +1922,7 @@
     },
     {
       "id": "R17",
+      "portrait_path": "res://Gura/cards/MillionSubscribers.png",
       "name": "百万订阅",
       "type": "能力",
       "rarity": "稀有",
@@ -1880,6 +1947,7 @@
     },
     {
       "id": "R18",
+      "portrait_path": "res://Gura/cards/WorldTour.png",
       "name": "世界第一的偶像",
       "type": "能力",
       "rarity": "稀有",
@@ -1904,6 +1972,7 @@
     },
     {
       "id": "R19",
+      "portrait_path": "res://Gura/cards/SharkBrigade.png",
       "name": "鲨鲨军团",
       "type": "能力",
       "rarity": "稀有",
@@ -1928,6 +1997,7 @@
     },
     {
       "id": "R20",
+      "portrait_path": "res://Gura/cards/Atlantis.png",
       "name": "亚特兰蒂斯",
       "type": "能力",
       "rarity": "稀有",
@@ -1952,6 +2022,7 @@
     },
     {
       "id": "R21",
+      "portrait_path": "res://Gura/cards/ScarletSovereign.png",
       "name": "赤色主宰",
       "type": "能力",
       "rarity": "稀有",
@@ -1976,6 +2047,7 @@
     },
     {
       "id": "R22",
+      "portrait_path": "res://Gura/cards/TwoFacedIdol.png",
       "name": "双面偶像",
       "type": "能力",
       "rarity": "稀有",
@@ -2000,6 +2072,7 @@
     },
     {
       "id": "R23",
+      "portrait_path": "res://Gura/cards/ReflectSong.png",
       "name": "REFLECT",
       "type": "能力",
       "rarity": "稀有",
@@ -2024,6 +2097,7 @@
     },
     {
       "id": "R24",
+      "portrait_path": "res://Gura/cards/SingleOnRepeat.png",
       "name": "单曲循环",
       "type": "能力",
       "rarity": "稀有",
@@ -2048,6 +2122,7 @@
     },
     {
       "id": "R25",
+      "portrait_path": "res://Gura/cards/LingeringEcho.png",
       "name": "余音绕梁",
       "type": "能力",
       "rarity": "稀有",
@@ -2072,6 +2147,7 @@
     },
     {
       "id": "M01",
+      "portrait_path": "res://Gura/cards/KingDuet.png",
       "name": "KING",
       "type": "技能",
       "rarity": "罕见",
@@ -2096,6 +2172,7 @@
     },
     {
       "id": "M02",
+      "portrait_path": "res://Gura/cards/PhoenixEncore.png",
       "name": "不死鸟返场",
       "type": "技能",
       "rarity": "罕见",
@@ -2120,6 +2197,7 @@
     },
     {
       "id": "M03",
+      "portrait_path": "res://Gura/cards/ArtistSupport.png",
       "name": "画师的应援",
       "type": "技能",
       "rarity": "罕见",
@@ -2144,6 +2222,7 @@
     },
     {
       "id": "M04",
+      "portrait_path": "res://Gura/cards/TimeTravel.png",
       "name": "时间旅行",
       "type": "技能",
       "rarity": "稀有",
@@ -2168,6 +2247,7 @@
     },
     {
       "id": "M05",
+      "portrait_path": "res://Gura/cards/MythCollab.png",
       "name": "MYTH联动",
       "type": "能力",
       "rarity": "稀有",
@@ -2192,6 +2272,7 @@
     },
     {
       "id": "A01",
+      "portrait_path": "res://Gura/cards/TrueTrident.png",
       "name": "真正的三叉戟",
       "type": "攻击",
       "rarity": "远古",
@@ -2216,6 +2297,7 @@
     },
     {
       "id": "A02",
+      "portrait_path": "res://Gura/cards/TwinSong.png",
       "name": "双生之歌",
       "type": "能力",
       "rarity": "远古",
@@ -2240,6 +2322,7 @@
     },
     {
       "id": "T01",
+      "portrait_path": "res://Gura/cards/ChumbudFan.png",
       "name": "粉丝",
       "type": "技能",
       "rarity": "衍生",

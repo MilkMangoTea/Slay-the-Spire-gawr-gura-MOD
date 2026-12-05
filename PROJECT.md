@@ -8,15 +8,18 @@
 
 ## 0.4.1 卡面
 
-打击、防御、三叉戟突刺沿用已有插画。倒影（B04）、鲨鱼进行曲（C04）、横扫（C05）、露出獠牙（C07，0.4.1 显示为“赤色倒影”）、日常直播（C12）和粉丝俱乐部（U27）使用新增的 660 × 480 RGB PNG。其余卡牌在插画位置显示当前语言的牌名。
+92 个设计编号均有独立的 660 × 480 RGB PNG。覆盖 4 张基础、20 张普通、35 张罕见、25 张稀有、5 张联机、2 张远古和《粉丝》衍生牌。卡图按编号与运行时模型对应，切换形态等操作的选择提示继续显示本地化文字。
 
-设计 JSON 的 `portrait_path`、`BetaCard.IllustrationPath` 和 Godot 导出清单共用同一资源路径。运行 `python -B -X utf8 设计验证/portraits.py` 可核对九张图的路径、导入记录、像素和格式（需 Pillow）。2026-12-05，在 v0.111.1 独立离线存档的两组中文奖励界面中，逐卡核对了六张新增纹理的实际路径、尺寸与文字占位状态，并查看了带卡框的截图。
+设计 JSON 的 `portrait_path`、`BetaCard.IllustrationPath` 和 Godot 导出清单共用同一资源路径。运行 `python -B -X utf8 设计验证/portraits.py` 可核对全套卡面的路径、导入记录、像素和格式（需 Pillow）。v0.111.1 离线游戏探针通过奖励页面的普通与远古卡框加载全部 92 张，逐张比对渲染节点的纹理路径、尺寸、像素哈希和文字占位状态。联机牌在该测试中由探针送入展示槽。
+
+《真正的三叉戟》（A01）将武器横放在画面上半部。最终版的游戏奖励截图中，三枚戟齿均位于牌名与远古牌说明栏之间。
 
 ### 角色与吉祥物的美术参考
 
 - 常态古拉采用银白短发、青色挑染、鲨齿帽缘、蓝白渐变宽袖和斜向鲨口图案。画《倒影》和 C07 时，红色人格按《REFLECT》封面取鲜红额发、红瞳和颊侧红痕。[官方经典立绘](https://hololive.hololivepro.com/en/talents/gawr-gura/) · [《REFLECT》官方封面](https://hololive.hololivepro.com/en/music/reflect/)
 - 《鲨鱼进行曲》《日常直播》《粉丝俱乐部》的虾粉丝参考《Q》动画片尾的侧身造型。橙色楔形头的尖端伸出细触须，侧面有一大片斜黑眼，蓝外套下接弯曲分节的虾腹和扁尾扇。[《Q》官方动画](https://www.youtube.com/watch?v=aetXqd9B8WE)
 - L04 Bloop 采用黏土人配件里的泡泡造型。蓝灰小鲨鱼有圆眼、白腹叉记、小鳍和侧翻的红帽。遗物栏与大图共用 160 × 160 透明图，描边单独导出。[授权黏土人配件](https://www.goodsmile.info/en/product/11616/) · [hololive 联名玩偶](https://hololive.hololivepro.com/en/news/20231221-01-59/)
+- 《KING》《不死鸟返场》《画师的应援》《时间旅行》分别采用森美声、小鸟游琪亚拉、一伊那尓栖、华生·阿米莉亚的官方角色立绘作为合演造型参考。《Ash Again》采用单曲封面的单色侧脸与手影意象。[森美声](https://hololive.hololivepro.com/en/talents/mori-calliope/) · [琪亚拉](https://hololive.hololivepro.com/en/talents/takanashi-kiara/) · [伊那尓栖](https://hololive.hololivepro.com/en/talents/ninomae-inanis/) · [阿米莉亚](https://hololive.hololivepro.com/en/talents/watson-amelia/) · [《Ash Again》](https://hololive.hololivepro.com/en/music/566/)
 
 ## 0.4.0 v4 Beta
 

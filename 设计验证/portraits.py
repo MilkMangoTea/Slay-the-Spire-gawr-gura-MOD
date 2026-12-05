@@ -17,6 +17,7 @@ def check(condition, message):
 def main():
     cards = json.loads(DATA.read_text(encoding="utf-8"))["cards"]
     illustrated = [card for card in cards if "portrait_path" in card]
+    check(len(illustrated) == len(cards), "A design card has no portrait_path")
     paths = {card["id"]: card["portrait_path"] for card in illustrated}
     check(len(paths) == len(illustrated), "Illustrated cards have duplicate IDs")
     check(len(set(paths.values())) == len(paths), "Illustrated cards share a path")
