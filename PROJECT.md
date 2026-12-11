@@ -1,6 +1,10 @@
 # Gawr Gura（噶呜·古拉）
 
-模组 ID 为 `Gura`，作者 MilkMangoTea。常用称呼为古拉、Gura、鲨鱼。当前交付为 0.4.4 Beta，使用 v4.4 数据表。验证版本为 Windows 游戏 v0.111.1（cc1f9462）、.NET SDK 9、Godot 4.5.1 .NET 和 RitsuLib 0.6.16 的 0.111 兼容包。
+模组 ID 为 Gura，作者 MilkMangoTea。常用称呼为古拉、Gura、鲨鱼。当前交付为 0.4.5 Beta（GitHub 标签 v0.4.5-beta），使用 v4.4 数据表。验证版本为 Windows 游戏 v0.111.1（cc1f9462）、.NET SDK 9、Godot 4.5.1 .NET 和 RitsuLib 0.6.16 的 0.111 兼容包。
+
+## 0.4.5 Beta
+
+本版更新 B03《三叉戟突刺》和 C03《捕猎》卡图。角色设计与卡牌数据沿用 v4.4。发行 ZIP 的游戏模组清单版本为 0.4.5。
 
 ## 0.4.4 Beta
 
