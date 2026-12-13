@@ -1,6 +1,6 @@
 # Gawr Gura（噶呜·古拉）
 
-模组 ID 为 Gura，作者 MilkMangoTea。常用称呼为古拉、Gura、鲨鱼。最近标记的交付为 0.4.5 Beta（GitHub 标签 v0.4.5-beta），设计基线为 v4.4。当前工作区正在进行 v4.4.1 试玩后修订，目标游戏为 Windows v0.115.0。已发布的 0.4.5 标签仍对应旧游戏版本，工作区源代码尚未打包发布。
+模组 ID 为 Gura，作者 MilkMangoTea。常用称呼为古拉、Gura、鲨鱼。最近标记的交付为 0.4.6 Beta（GitHub 标签 v0.4.6-beta），设计基线为 v4.4。当前版本目标游戏为 Windows v0.115.0。
 
 ## 试玩后复审 · v4.4.1
 

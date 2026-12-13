@@ -1,5 +1,7 @@
 bin/
 obj/
+
+AI开发说明.md
 Build/
 .godot/
 *.uid
@@ -7,3 +9,4 @@ Build/
 *.pdb
 *.pck
 .env
+

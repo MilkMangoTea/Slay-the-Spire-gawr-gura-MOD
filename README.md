@@ -6,10 +6,10 @@
 
 ## 安装
 
-目前公开的版本是 **0.4.5 Beta**，适用于《杀戮尖塔 2》v0.111.1。
+目前公开的版本是 **0.4.6 Beta**，适用于《杀戮尖塔 2》v0.115.0。
 
 1. 从 [Steam 创意工坊订阅 RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295)，并确认所用版本与游戏版本兼容。
-2. 在[发布页面](https://github.com/MilkMangoTea/Slay-the-Spire-gawr-gura-MOD/releases/tag/v0.4.5-beta)下载 `Gura-v0.4.5-beta.zip`。
+2. 在[发布页面](https://github.com/MilkMangoTea/Slay-the-Spire-gawr-gura-MOD/releases/tag/v0.4.6-beta)下载 `Gura-v0.4.6-beta.zip`。
 3. 解压后将 `Gura` 文件夹放入游戏目录下的 `mods` 文件夹。
 4. 启动游戏，在模组列表中启用 Gawr Gura 和 RitsuLib，然后开始新的一局。
 
