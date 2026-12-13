@@ -346,7 +346,7 @@ public sealed class BetaCombat : ModPowerTemplate
     private async Task FixedDamageAll(PlayerChoiceContext ctx, int damage)
     {
         if (Owner.CombatState is { HittableEnemies.Count: > 0 } combat)
-            await CreatureCmd.Damage(ctx, combat.HittableEnemies.ToArray(), damage, ValueProp.Unpowered, Owner);
+            await CreatureCmd.Damage(ctx, combat.HittableEnemies.ToArray(), damage, ValueProp.Unpowered, Owner, null, null);
     }
 
     internal async Task<int> Recover(int count, bool upgrade = false)

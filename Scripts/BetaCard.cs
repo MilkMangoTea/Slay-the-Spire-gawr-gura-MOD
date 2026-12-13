@@ -208,7 +208,9 @@ public abstract partial class BetaCard(string code, int cost, int upgradedCost, 
     {
         var power = (CardAbility)ModelDb.Power<CardAbility>().ToMutable();
         power.Card = this;
-        VfxCmd.PlayOnCreatureCenter(Me, VfxCmd.starryImpactVfx);
+        // v0.115.0 added the forceIfDead parameter. Pass it explicitly so the
+        // compiled call cannot bind to the removed two-argument overload.
+        VfxCmd.PlayOnCreatureCenter(Me, VfxCmd.starryImpactVfx, false);
         await CreatureCmd.TriggerAnim(Me, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply(ctx, power, Me, 1, Me, this);
     }
@@ -221,7 +223,8 @@ public abstract partial class BetaCard(string code, int cost, int upgradedCost, 
         var enemies = player.Creature.CombatState?.HittableEnemies;
         if (enemies == null || enemies.Count == 0) return;
         var target = player.RunState.Rng.CombatTargets.NextItem(enemies);
-        if (target != null) await CreatureCmd.Damage(ctx, target, amount, ValueProp.Unpowered, player.Creature);
+        if (target != null)
+            await CreatureCmd.Damage(ctx, target, amount, ValueProp.Unpowered, player.Creature, null, null);
     }
 
     protected static bool Attacking(Creature target) =>
