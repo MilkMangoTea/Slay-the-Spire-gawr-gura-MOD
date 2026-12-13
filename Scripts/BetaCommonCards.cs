@@ -327,7 +327,7 @@ public sealed class C19() : BetaCard("C19", 1, 1, CardType.Skill, CardRarity.Com
 public sealed class C20() : BetaCard("C20", 1, 1, CardType.Skill, CardRarity.Common, TargetType.Self, melody: true, dual: true, block: true)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new CardBlock("Block", 6), new DynamicVar("BlockRate", 2), new DynamicVar("Rate", 3)];
+        [new CardBlock("Block", 6), new DynamicVar("BlockRate", 2), new DynamicVar("Rate", 4)];
 
     protected override void UpgradeNumbers()
     {
@@ -340,10 +340,13 @@ public sealed class C20() : BetaCard("C20", 1, 1, CardType.Skill, CardRarity.Com
 
     protected override async Task ResolveEffects(PlayerChoiceContext ctx, CardPlay play)
     {
-        int fans = Math.Min(3, Hand.Cards.OfType<BetaFan>().Count());
         await Guard(play, BlockAmount(play));
-        if (Red(play) && fans > 0)
-            await CreatureCmd.Damage(ctx, Enemies.ToArray(), fans * Number("Rate"), ValueProp.Unpowered, Me, this, play);
+        if (!Red(play)) return;
+        var fans = Hand.Cards.OfType<BetaFan>().Take(3).ToArray();
+        if (fans.Length == 0) return;
+        foreach (var fan in fans)
+            if (fan.Pile == Hand) await CardCmd.Exhaust(ctx, fan);
+        await CreatureCmd.Damage(ctx, Enemies.ToArray(), fans.Length * Number("Rate"), ValueProp.Unpowered, Me, this, play);
     }
 }
 

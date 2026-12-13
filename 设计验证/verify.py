@@ -58,9 +58,10 @@ def validate(d):
         for k in ('name','theme','effect','upgrade','upgraded_effect','design_role'):
             require(type(c[k]) is str and bool(c[k].strip()),c['id']+' '+k)
         require(c['type'] in TYPES,c['id']+' 牌型')
-        pool={'B':'初始','C':'常规','U':'常规','R':'常规','M':'联机','A':'远古','T':'衍生'}[c['id'][0]]
+        pool='常规' if c['id'] in ('B03','B04') else {'B':'初始','C':'常规','U':'常规','R':'常规','M':'联机','A':'远古','T':'衍生'}[c['id'][0]]
         require(c['pool']==pool,c['id']+' 入池')
-        rar={'B':'基础','C':'普通','U':'罕见','R':'稀有','A':'远古','T':'衍生'}.get(c['id'][0])
+        rar=('基础' if c['id'] in ('B01','B02') else '普通' if c['id'] in ('B03','B04') else
+             {'B':'基础','C':'普通','U':'罕见','R':'稀有','A':'远古','T':'衍生'}.get(c['id'][0]))
         require(c['rarity']==rar if rar else c['rarity'] in ('罕见','稀有'),c['id']+' 稀有度')
         require(all(type(c[k]) is bool for k in ('melody','active_reprise')),c['id']+' 标签')
         for p,e in (('','effect'),('upgraded_','upgraded_effect')):
@@ -77,7 +78,7 @@ def validate(d):
         require((c['cost'],c['effect'])!=(c['upgraded_cost'],c['upgraded_effect']),c['id']+' 空升级')
     s=stats(d)
     require(s==d['stats'],'派生统计不符')
-    require(s['regular_rarity']==dict(zip(RARITIES,(20,35,25))) and s['regular_cards']==80,'原版单人池配比')
+    require(s['regular_rarity']==dict(zip(RARITIES,(22,35,25))) and s['regular_cards']==82,'常规奖励池构成')
     for r in RARITIES:
         for t in TYPES:
             n=s['regular_rarity_type'][r].get(t,0)
@@ -87,7 +88,7 @@ def validate(d):
         require(all(isinstance(item[k],str) and item[k].strip() for k in ('id','name','rarity','effect')),item['id'])
     require(all(isinstance(x.get('role'),str) and x['role'] for x in d['relics']),'遗物定位')
     require(char['initial_relic'] in {r['id'] for r in d['relics'] if r['rarity']=='初始'},'初始遗物')
-    require(char['initial_deck']=={'B01':4,'B02':4,'B03':1,'B04':1},'初始牌组')
+    require(char['initial_deck']=={'B01':5,'B02':5},'初始牌组')
     require(len(d['archetypes'])==3,'主流派数量')
     for name,roles in d['archetypes'].items():
         for role in ('启动','引擎','润滑','终端'):
@@ -113,8 +114,8 @@ def render(d):
     doc+=['## 奖励池',table(['稀有度','攻击','技能','能力','合计'],[[r,*[s['regular_rarity_type'][r].get(t,0) for t in TYPES],s['regular_rarity'][r]] for r in RARITIES]),
           table(['费用','0','1','2','3','X'],[[label,*[s[key].get(c,0) for c in ('0','1','2','3','X')]] for label,key in [('基础','base_costs'),('升级','upgraded_costs')]]),
           '## 卡牌','费用以基础 → 升级表示。两栏均写完整效果。卡面中的保留、消耗、固有和主旋律适用于该栏。']
-    for p,title in zip('BCURMAT',('初始','普通','罕见','稀有','联机','远古','衍生')):
-        subset=[c for c in cards if c['id'][0]==p]
+    for pool,title in (('初始','初始卡'),('常规','常规奖励'),('联机','联机'),('远古','远古'),('衍生','衍生')):
+        subset=[c for c in cards if c['pool']==pool]
         doc+=['### '+title+f'（{len(subset)}）',table(['ID','牌名','类型 · 稀有度','费用','基础效果','升级效果','升级变化'],[
             [c['id'],c['name'],c['type']+' · '+c['rarity'],f"{c['cost']} → {c['upgraded_cost']}",c['effect'],c['upgraded_effect'],c['upgrade']] for c in subset])]
     doc+=['## 遗物',table(['ID','名称','稀有度','效果'],[[r[k] for k in ('id','name','rarity','effect')] for r in d['relics']]),
@@ -157,6 +158,12 @@ def boundary(d):
         require(n<8,'叠加回收长循环')
         f.play('T01');n+=1
     require(n==4,'重复回收次数')
+    f=Combat(d,'应援',[],1,2);f.energy=3;f.hand=['C20']+['T01']*4;f.foes=[100,100]
+    f.play('C20')
+    require((f.block,f.damage,sum(x.startswith('T01') for x in f.hand))==(12,0,4),'海底安眠曲蓝色分支保留粉丝并按至多三张增加格挡')
+    f=Combat(d,'应援',[],1,2);f.energy=3;f.hand=['C20+']+['T01']*4;f.foes=[100,100];f.red=True
+    f.play('C20+')
+    require((f.block,f.damage,sum(x.startswith('T01') for x in f.hand),len(f.used))==(6,30,1,3),'海底安眠曲红色升级分支消耗粉丝造成固定伤害')
     f.hand=['B04','B04'];f.energy=3;f.red=False
     for _ in range(2):f.play('B04',True)
     require(f.pending_strength==1,'倒影按同名共享机会')

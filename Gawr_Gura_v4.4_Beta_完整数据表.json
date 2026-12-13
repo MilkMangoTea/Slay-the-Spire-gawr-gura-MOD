@@ -3,7 +3,7 @@
     "name": "Gawr Gura",
     "title": "THE SHARK IDOL",
     "game": "Slay the Spire II",
-    "design_version": "v4.4-beta",
+    "design_version": "v4.4.1-beta",
     "max_hp": 72,
     "starting_gold": 99,
     "energy_per_turn": 3,
@@ -12,17 +12,15 @@
     "initial_melody": null,
     "initial_relic": "L01",
     "initial_deck": {
-      "B01": 4,
-      "B02": 4,
-      "B03": 1,
-      "B04": 1
+      "B01": 5,
+      "B02": 5
     },
     "core_mechanics": [
       "粉丝",
       "黑化",
       "音律"
     ],
-    "design_status": "已在模组 0.4.4 Beta 接入游戏 v0.111.1，完成定向战斗验证。整局平衡仍待试玩。"
+    "design_status": "基于模组 0.4.5 Beta 的试玩后修订，适配游戏 v0.115.0。离线模型覆盖三条路线与不同战斗阶段，整体战斗及敌人实战回归仍需本机验证。"
   },
   "cards": [
     {
@@ -80,13 +78,13 @@
       "portrait_path": "res://Gura/cards/TridentThrust.png",
       "name": "三叉戟突刺",
       "type": "攻击",
-      "rarity": "基础",
+      "rarity": "普通",
       "cost": 1,
       "upgraded_cost": 1,
       "effect": "造成6点伤害。蓝：获得4点格挡。红：施加1层易伤。",
       "upgrade": "伤害9。",
       "upgraded_effect": "造成9点伤害。蓝：获得4点格挡。红：施加1层易伤。",
-      "pool": "初始",
+      "pool": "常规",
       "melody": false,
       "has_blue_red_branches": true,
       "retain": false,
@@ -97,7 +95,7 @@
       "upgraded_innate": false,
       "active_reprise": false,
       "theme": "鲨鱼",
-      "design_role": "初始攻防转换",
+      "design_role": "常规奖励过渡牌；蓝形态补防，红形态施加易伤。",
       "upgraded_has_blue_red_branches": true
     },
     {
@@ -105,13 +103,13 @@
       "portrait_path": "res://Gura/cards/TideReflection.png",
       "name": "倒影",
       "type": "技能",
-      "rarity": "基础",
+      "rarity": "普通",
       "cost": 1,
       "upgraded_cost": 1,
       "effect": "可以切换形态。获得4点格挡。每回合首次通过《倒影》切换形态时，下回合获得1点力量。",
       "upgrade": "格挡增加3点。",
       "upgraded_effect": "可以切换形态。获得7点格挡。每回合首次通过《倒影》切换形态时，下回合获得1点力量。",
-      "pool": "初始",
+      "pool": "常规",
       "melody": false,
       "has_blue_red_branches": false,
       "retain": false,
@@ -122,7 +120,7 @@
       "upgraded_innate": false,
       "active_reprise": false,
       "theme": "鲨鱼",
-      "design_role": "进入不利形态换取下回合的属性，或留在当前形态防守。",
+      "design_role": "常规奖励可选的换形入口；1费兼顾格挡。",
       "upgraded_has_blue_red_branches": false
     },
     {
@@ -614,9 +612,9 @@
       "rarity": "普通",
       "cost": 1,
       "upgraded_cost": 1,
-      "effect": "主旋律。获得6点格挡。蓝：手中每张粉丝使格挡增加2点。红：手中每张粉丝对所有敌人造成3点固定伤害。最多计3张粉丝。",
-      "upgrade": "每张粉丝多提供1点格挡或固定伤害。",
-      "upgraded_effect": "主旋律。获得6点格挡。蓝：手中每张粉丝使格挡增加3点。红：手中每张粉丝对所有敌人造成4点固定伤害。最多计3张粉丝。",
+      "effect": "主旋律。获得6点格挡。蓝：手中每张粉丝使格挡增加2点，最多计3张。红：消耗至多3张手中粉丝，每张对所有敌人造成4点固定伤害。",
+      "upgrade": "每张粉丝的格挡与固定伤害均+1。",
+      "upgraded_effect": "主旋律。获得6点格挡。蓝：手中每张粉丝使格挡增加3点，最多计3张。红：消耗至多3张手中粉丝，每张对所有敌人造成5点固定伤害。",
       "pool": "常规",
       "melody": true,
       "has_blue_red_branches": true,
@@ -628,7 +626,7 @@
       "upgraded_innate": false,
       "active_reprise": false,
       "theme": "鲨鱼",
-      "design_role": "避免攒满手牌成为唯一做法，群体固定伤害按一次结算。",
+      "design_role": "蓝形态保留粉丝换取格挡；红形态消耗粉丝换取群体固定伤害。",
       "upgraded_has_blue_red_branches": true,
       "reprise_targeting": "蓝无需选敌；红全体敌人"
     },
@@ -2632,27 +2630,27 @@
     }
   },
   "revision": {
-    "base": "v4.3-beta-targeting-and-balance",
-    "target_game": "Slay the Spire 2 v0.111.1 (cc1f9462)",
-    "scope": "双文件设计稿，独立于0.4.1可玩版。"
+    "base": "v4.4-player-feedback-pass-1",
+    "target_game": "Slay the Spire 2 v0.115.0",
+    "scope": "调整初始牌组与 B03/B04 入池，并复审卡面文案、能力牌结算和当前版本接口。"
   },
   "stats": {
     "total_card_types": 92,
-    "regular_cards": 80,
+    "regular_cards": 82,
     "regular_rarity": {
-      "普通": 20,
+      "普通": 22,
       "稀有": 25,
       "罕见": 35
     },
     "regular_types": {
-      "技能": 34,
-      "攻击": 28,
+      "技能": 35,
+      "攻击": 29,
       "能力": 18
     },
     "regular_rarity_type": {
       "普通": {
-        "技能": 10,
-        "攻击": 10
+        "技能": 11,
+        "攻击": 11
       },
       "罕见": {
         "技能": 14,
@@ -2667,21 +2665,21 @@
     },
     "base_costs": {
       "0": 11,
-      "1": 39,
+      "1": 41,
       "2": 25,
       "3": 4,
       "X": 1
     },
     "upgraded_costs": {
       "0": 13,
-      "1": 44,
+      "1": 46,
       "2": 19,
       "3": 3,
       "X": 1
     },
     "pool_sizes": {
-      "初始": 4,
-      "常规": 80,
+      "初始": 2,
+      "常规": 82,
       "联机": 5,
       "衍生": 1,
       "远古": 2

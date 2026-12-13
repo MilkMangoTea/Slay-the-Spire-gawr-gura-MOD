@@ -14,7 +14,7 @@ from statistics import mean, median
 # A plus sign spends one upgrade. An empty alternative is a skip.
 PACKAGES = {
     '应援': [['C01 C04 C12', 'C02 C10 C13'], ['U27 U28 U29', 'C12+ C13+ C04+', 'U02 U06 U01', 'C05 C20 C18'], ['R01 R18 R02', 'U29+ U28+ U02+', 'C08 C10 C13']],
-    '形态': [['C07 C02 C06', 'C03 C10 C16'], ['U32 U19 U21', 'C06+ C02+ C03+', 'U04 U08 U03', 'C05 C16 C10'], ['R07 R03 R22', 'U04+ U21+ U08+', 'C02 C16 C10']],
+    '形态': [['B04 C07 C02', 'C03 C10 C16'], ['U32 U19 U21', 'C06+ C02+ C03+', 'U04 U08 U03', 'C05 C16 C10'], ['R07 R03 R22', 'U04+ U21+ U08+', 'C02 C16 C10']],
     '复唱': [['C04 C06 C12', 'C09 C19 C10'], ['U34 U35 U24', 'C06+ C19+ C04+', 'U11 U12 U25', 'C05 C18 C10'], ['R07 R01 R03', 'U12+ U24+ U11+', 'C19 C09 C10']],
     '铁甲': [['TwinStrike PommelStrike Thunderclap','IronWave ShrugItOff TwinStrike'], ['Inflame Uppercut Bludgeon','TwinStrike+ PommelStrike+ IronWave+','Uppercut Inflame Bludgeon','Thunderclap ShrugItOff IronWave'], ['DemonForm Impervious','Inflame+ Bludgeon+ Uppercut+','ShrugItOff TwinStrike PommelStrike']],
     '猎手': [['DaggerThrow PoisonedStab DaggerSpray', 'Backflip Slice PoisonedStab'], ['Footwork NoxiousFumes BouncingFlask', 'Backflip+ DaggerSpray+ PoisonedStab+', 'Dash LegSweep BouncingFlask', 'Backflip DaggerSpray Slice'], ['Adrenaline Assassinate Afterimage', 'Footwork+ NoxiousFumes+ Dash+', 'Backflip PoisonedStab DaggerThrow']]
@@ -273,7 +273,11 @@ class Combat:
             limit=h if self.legacy else min(3,h)
             if self.red:
                 self.defend(block())
-                group(limit*num(r'(?:造成|造成每名敌人)(\d+)点'),True)
+                spent=min(3,h)
+                for _ in range(spent):
+                    index=next(i for i,x in enumerate(self.hand) if x.startswith('T01'))
+                    self.used.append(self.hand.pop(index))
+                group(spent*num(r'造成(\d+)点固定伤害'),True)
             else:self.defend(block()+limit*num(r'(?:格挡\+|格挡增加)(\d+)'))
         elif id=='U01':
             per=num(r'(?:伤害\+|伤害增加)(\d+)')
@@ -544,7 +548,7 @@ class Combat:
 def deck_for(route,stage,seed,starter=False,character=None):
     rng=random.Random(seed)
     deck=(['B01']*5+['B02']*5+['Neutralize','Survivor'] if route=='猎手'
-          else ['B01']*4+['B02']*4+['B03','B04'])
+          else ['B01']*5+['B02']*5)
     if character and route not in ('铁甲','猎手'):
         deck=[card for card,count in character['initial_deck'].items() for _ in range(count)]
     if route=='铁甲':deck=['B01']*5+['B02']*4+['Bash']

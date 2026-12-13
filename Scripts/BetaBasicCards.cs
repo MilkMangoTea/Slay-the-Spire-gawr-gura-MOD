@@ -11,7 +11,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace Gura;
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 4)]
+[RegisterCharacterStarterCard(typeof(GuraCharacter), 5)]
 public sealed class B01() : BetaCard("B01", 1, 1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
@@ -28,7 +28,7 @@ public sealed class B01() : BetaCard("B01", 1, 1, CardType.Attack, CardRarity.Ba
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 4)]
+[RegisterCharacterStarterCard(typeof(GuraCharacter), 5)]
 public sealed class B02() : BetaCard("B02", 1, 1, CardType.Skill, CardRarity.Basic, TargetType.Self, block: true)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
@@ -45,9 +45,8 @@ public sealed class B02() : BetaCard("B02", 1, 1, CardType.Skill, CardRarity.Bas
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
 [RegisterArchaicToothTranscendence(typeof(A01))]
-public sealed class B03() : BetaCard("B03", 1, 1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, dual: true, block: true)
+public sealed class B03() : BetaCard("B03", 1, 1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, dual: true, block: true)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardDamage("Damage", 6), new CardBlock("Block", 4)];
@@ -63,8 +62,7 @@ public sealed class B03() : BetaCard("B03", 1, 1, CardType.Attack, CardRarity.Ba
 }
 
 [RegisterCard(typeof(GuraCardPool))]
-[RegisterCharacterStarterCard(typeof(GuraCharacter), 1)]
-public sealed class B04() : BetaCard("B04", 1, 1, CardType.Skill, CardRarity.Basic, TargetType.Self, block: true)
+public sealed class B04() : BetaCard("B04", 1, 1, CardType.Skill, CardRarity.Common, TargetType.Self, block: true)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardBlock("Block", 4)];
